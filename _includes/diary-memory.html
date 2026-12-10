@@ -1,0 +1,18 @@
+<section class="container diary-memory-shell diary-memory-{{ include.placement }}" aria-label="Memory from the journal" data-diary-memory hidden>
+  <div class="diary-memory">
+    <img data-memory-image alt="" width="76" height="60" loading="lazy">
+    <div class="diary-memory-text">
+      <div class="diary-eyebrow" data-memory-label>From the archive</div>
+      <a data-memory-link href="/blog/"></a>
+      <small data-memory-date></small>
+    </div>
+    <a class="diary-memory-more" href="/blog/" aria-label="Explore the journal">↗</a>
+  </div>
+</section>
+{% if include.placement == 'header' %}
+<template id="diary-memory-data">
+  {% for post in site.posts %}
+    <a href="{{ post.url | relative_url }}" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-memory-date="{{ post.memory_date | default: '' }}" data-image="{{ post.image | escape }}">{{ post.title | escape }}</a>
+  {% endfor %}
+</template>
+{% endif %}

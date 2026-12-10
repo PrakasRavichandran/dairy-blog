@@ -4,7 +4,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>{% if page.title %}{{ page.title }}{% else %}{{ site.data.settings.title }}{% endif %}</title>
-  <meta name='description' content='{% if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.data.settings.description }}{% endif %}'>
+  <meta name="description" content="{% if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 | escape }}{% else %}{{ site.data.settings.description | escape }}{% endif %}">
 
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ "/feed.xml" | relative_url }}">
@@ -33,24 +33,42 @@
 
   <link href="https://unpkg.com/ionicons@4.2.2/dist/css/ionicons.min.css" rel="stylesheet">
 
+  <link rel="icon" type="image/svg+xml" href="{{ '/images/diary-mark.svg' | relative_url }}">
+  <meta name="color-scheme" content="light dark">
   <script>
-    {% if site.data.settings.color_scheme == "auto" %}
-    if (localStorage.getItem("theme") === "dark") {
-      document.documentElement.setAttribute("dark", "");
-      document.documentElement.classList.add('dark-mode');
-    }
-    {% elsif site.data.settings.color_scheme == "light" %}
-      document.documentElement.setAttribute("light", "");
-      document.documentElement.classList.add('light-mode');
-    {% elsif site.data.settings.color_scheme == "dark" %}
-      document.documentElement.setAttribute("dark", "");
-      document.documentElement.classList.add('dark-mode');
-    {% else %}
-    if (localStorage.getItem("theme") === "dark") {
-      document.documentElement.setAttribute("dark", "");
-      document.documentElement.classList.add('dark-mode');
-    }
-    {% endif %}
+    (function () {
+      var root = document.documentElement;
+      var media = window.matchMedia('(prefers-color-scheme: dark)');
+      var choice = 'system';
+      try {
+        var stored = localStorage.getItem('diary-theme');
+        if (['system', 'light', 'dark'].indexOf(stored) !== -1) choice = stored;
+        else if (localStorage.getItem('theme') === 'dark') choice = 'dark';
+      } catch (e) {}
+      function apply() {
+        var dark = choice === 'dark' || (choice === 'system' && media.matches);
+        root.toggleAttribute('dark', dark);
+        root.classList.toggle('dark-mode', dark);
+        root.classList.toggle('light-mode', !dark);
+        root.style.colorScheme = dark ? 'dark' : 'light';
+        root.dataset.themeChoice = choice;
+      }
+      window.diaryTheme = {
+        get: function () { return choice; },
+        set: function (next) {
+          if (['system', 'light', 'dark'].indexOf(next) === -1) return;
+          choice = next;
+          try {
+            localStorage.setItem('diary-theme', next);
+            localStorage.removeItem('theme');
+          } catch (e) {}
+          apply();
+        }
+      };
+      apply();
+      if (media.addEventListener) media.addEventListener('change', apply);
+      else if (media.addListener) media.addListener(apply);
+    }());
   </script>
 
   <style>
@@ -59,4 +77,5 @@
   {% endcapture %}
   {{ include_to_scssify | scssify }}
   </style>
+  <link rel="stylesheet" href="{{ '/css/diary.css' | relative_url }}">
 </head>

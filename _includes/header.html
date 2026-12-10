@@ -4,14 +4,12 @@
     <div class="row">
       <div class="header__inner col col-12">
 
-        <div class="logo">
-          <a class="logo__link" href="{{ site.baseurl }}/">
-          {% if site.data.settings.logo %}
-            <img class="logo__image" src="{{ site.baseurl }}{{ site.data.settings.logo }}" alt="{{ site.data.settings.title }}">
-          {% else %}
-            {{ site.data.settings.title }}
-          {% endif %}
+        <div class="logo diary-identity">
+          <a class="logo__link diary-brand" href="{{ site.baseurl }}/" aria-label="{{ site.data.settings.title | escape }} — home">
+            <img class="logo__image" src="{{ '/images/diary-mark.svg' | relative_url }}" alt="" width="48" height="48">
+            <span class="diary-brand-name">Dead man<br>tells no tale<span class="diary-brand-period">.</span></span>
           </a>
+          <div class="diary-presence"><span data-diary-status role="status">Status loading…</span></div>
         </div>
 
         <div class="hamburger">
@@ -43,18 +41,14 @@
           </div>
 
           <div class="nav-button">
-            {% if site.data.settings.color_scheme == "auto" %}
-            <div class="toggle-theme">
-              <div class="toggle-moon" title="Enable dark mode" aria-hidden="true"><i class="ion ion-ios-moon"></i></div>
-              <div class="toggle-sun" title="Enable light mode" aria-hidden="true"><i class="ion ion-ios-sunny"></i></div>
-            </div>
-            {% elsif site.data.settings.color_scheme == "light" or site.data.settings.color_scheme == "dark" %}
-            {% else %}
-            <div class="toggle-theme">
-              <div class="toggle-moon" title="Enable dark mode"><i class="ion ion-ios-moon" aria-hidden="true"></i></div>
-              <div class="toggle-sun" title="Enable light mode"><i class="ion ion-ios-sunny" aria-hidden="true"></i></div>
-            </div>
-            {% endif %}
+            <label class="diary-theme-label">
+              <span class="screen-reader-text">Appearance</span>
+              <select class="diary-theme-select" aria-label="Appearance">
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
             <i class="nav__icon icon__search ion ion-md-search"></i>
           </div>
         </nav>
@@ -64,6 +58,7 @@
     </div>
   </div>
 </header>
+{% include diary-memory.html placement='header' %}
 <!-- end header -->
 
 {% include search.html %}
