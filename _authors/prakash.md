@@ -1,10 +1,10 @@
 ---
 username: prakash
-name: Prakash
+name: Prakash Ravichandran
 image: '/images/hero.jpg'
 cover: '/images/19.jpg'
-location: India
-website: https://prakashravichandran.com/
+location: Tiruchirappalli, Tamil Nadu
+website: https://prakashr.vercel.app/
 ---
 
-I’m a published content creator, project manager, and web developer.
+A village boy from Trichy, now working in engineering. I write about home, people, music, cinema and things I want to remember.

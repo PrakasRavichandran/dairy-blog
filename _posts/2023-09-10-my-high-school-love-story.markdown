@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "A letter before my eighteenth birthday"
+title: "A letter before my birthday"
 description: "A school memory I understood only much later."
 date: 2023-09-10 22:15:35 +0300
 author: prakash
