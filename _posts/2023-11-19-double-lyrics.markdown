@@ -1,41 +1,24 @@
 ---
 layout: post
-title:  From Innocence to Experience  A Musical Journey in My College Years
-description: 
+title: "Tamil lyrics I understood a little later"
+description: "Growing up with songs that said more than I noticed."
 date: 2023-11-19 11:50:00 +0300
 author: prakash
-image: '/images/80.jpg'
+image: '/images/editorial/vinyl.svg'
 video_embed: false
-tags: [lyrics]
-tags_color: '#EA1179'
-featured: true
+tags: [music, college]
+featured: false
+entry_style: essay
 ---
 
+There were Tamil songs I had been listening to for years without paying much attention to the words.
 
-### Introduction
-In the corridors of my college life, I traversed from innocence to experience, and the soundtrack of this transformation was undoubtedly the music that echoed in my ears. As I stepped into my third year, a noticeable shift occurred, marking the end of innocence but the beginning of a more nuanced appreciation for life's complexities.
+By my third year of college, I started noticing what the lyricists were doing. A line about flowers, fruit or a piece of clothing could mean something completely different from what I had understood as a younger boy.
 
-### Section 1: The Innocence of Second Year
-In my second year, I was the epitome of innocence. College life was a kaleidoscope of new experiences and the joy of learning. Little did I know that the soundtrack of my life was about to change.
+Some of those lyrics made me laugh. Some made me feel shy. Others made me appreciate how much could be suggested without saying anything directly.
 
-### Section 2: The Transformation: Entering Third Year
-With the arrival of the third year, innocence gave way to experience. I faced challenges, embraced responsibilities, and discovered a more mature version of myself. It was during this time that I realized the power of music to mirror and shape our emotions.
+I began collecting songs with that kind of double meaning in a playlist. I enjoyed discovering the wordplay as much as listening to the music.
 
-### Section 3: The Intriguing World of Double-Meaning Lyrics
-One aspect of music that particularly fascinated me was the world of double-meaning lyrics. The subtle art of conveying two messages simultaneously intrigued and amused me. These lyrics became a source of diverse emotions - from shyness to laughter and even a touch of romance.
+It's one of the reasons I like Tamil film songs. A melody you already know can become an entirely new song when you finally understand a line.
 
-### Section 4: My Playlist, My Emotions
-I curated a special playlist featuring my favorite double-meaning lyrics. Each song became a chapter, unraveling a unique emotion or a hidden facet of my personality. The beauty of these lyrics lies in their ability to evoke a spectrum of feelings.
-
-### Highlighted Lyrics
-
-1. ரோஜாக்களில் பன்னீர்த்துளி வழிகின்றதேன் அது என்ன தேன்
-2. என் கை ரெண்டும் தாவணியானால் காதல் பழுக்குமடி
-3. நீ எனக்குள் புதையல் எடுக்க நானும் உனக்குள் புதையல் எடுக்க உயிரின் ஆழம் சென்று தேடு
-4. இனி கண் தூங்கலாம் கைகள் தூங்காதுக ஒரு தாலிக்கு முன்னால தாலாட்டு வைக்காதீக
-5. காஞ்ச மாடு கம்பகத்தை மேய பாக்குது இந்த கன்னி பொண்ணு தோப்பு இப்போ காவல் கேட்குது
-6. கனி எதற்காக கணிந்தது அணில் கடித்திடத்தானே
-7. பொன் வாக்கியமே வாய் வாத்தியமே உன் வளைவுகளில் உள்ள நெளிவுகளில் வந்து ஒளிந்து கொண்டேன் சுகம்சுகம் கண்டேன்
-
-### Conclusion
-As I reflect on this musical journey, I realize that the evolution from innocence to experience is not a linear path. Music, with its double-meaning lyrics, has been my companion, allowing me to navigate the intricate web of emotions that comes with growing up. With each note, I embrace the newfound complexities of life, knowing that the melodies will continue to shape my journey.
+The songs hadn't changed. I had.

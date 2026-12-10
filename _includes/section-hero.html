@@ -1,20 +1,11 @@
-{% if site.data.settings.hero.enable == true %}
-<!-- begin hero -->
-<section class="hero">
+{% if site.data.settings.hero.enable %}
+<section class="hero diary-hero">
   <div class="container">
-    <div class="row">
-      <div class="col col-12">
-        <div class="hero__inner">
-          {{ if site.data.settings.hero.hero__title }}
-            <h1 class="hero__title">{{ site.data.settings.hero.hero__title }}</h1>
-          {{ end }}
-          {{ if site.data.settings.hero.hero__description }}
-            <p class="hero__description">{{ site.data.settings.hero.hero__description }}</p>
-          {{ end }}
-        </div>
-      </div>
-    </div>
+    <div class="diary-hero-kicker">A PERSONAL JOURNAL · TAMIL NADU</div>
+    <h1 class="hero__title">{{ site.data.settings.hero.hero__title }}</h1>
+    <p class="hero__description">{{ site.data.settings.hero.hero__description }}</p>
+    <p class="diary-hero-tamil" lang="ta">சில நினைவுகள், சில கதைகள்.</p>
+    <a class="diary-hero-link" href="/blog/">Read the journal <span aria-hidden="true">↗</span></a>
   </div>
 </section>
-<!-- end hero -->
 {% endif %}

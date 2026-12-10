@@ -1,60 +1,26 @@
-<img src="prakash-dairies.svg" width="215" align="right" hspace="0" />
+# Dead man tells no tale
 
-✨ &nbsp; Prakash Daries Blog 📑
-======
+A personal diary by Prakash Ravichandran, from Tiruchirappalli district, Tamil Nadu.
 
+The site uses Jekyll 4.3, Markdown, Liquid and Sass. The original entry dates and filenames are retained. The revised layout adds a system-aware appearance selector, calendar-based memories, editorial SVG artwork and activity shared from the engineering portfolio.
 
-<img src="https://custom-icon-badges.demolab.com/badge/Readers%20Count-18-blue.svg?logo=book&logoColor=white" width="45%" height="45%" alt="Readers Count">
+## Run locally
 
-Welcome to Prakash Daries Blog! This repository contains the source code for the Prakash Daries blog, where we share insightful articles and resources related to various topics.
+```sh
+bundle install
+bundle exec jekyll serve
+```
 
-## Technologies Used
+## Deploy on Vercel
 
-- SCSS (Sass)
+Use the existing Jekyll build command (`bundle exec jekyll build`) and output directory (`_site`). The root `vercel.json` keeps clean URLs enabled and proxies the four public portfolio activity resources. No new API credentials or database are required. The activity cards show unavailable states if the portfolio cannot be reached. Reading and latest photo use the portfolio's public About-page markup; if that markup changes, the corresponding selectors in `js/diary.js` may need updating.
 
-## Features
+## Edit
 
-- Clean and modern user interface.
-- Responsive design for optimal viewing across different devices.
-- Customizable theme and color scheme.
-- Consistent and well-organized codebase.
-- Integration with external libraries and frameworks.
-- Optimized performance and loading times.
+Entries live in `_posts/`. Preserve the date and filename to retain the original archive and permalink. Optional `memory_date` is a confirmed date of a remembered event, in YYYY-MM-DD format. If no anniversary matches today's date in India, the memory card displays a labelled archive entry instead.
 
-## Installation
+Available `entry_style` values: essay, photo, letter, film, soundtrack. Theme settings, navigation and author details live in `_data/settings.yml`. Original artwork is in `images/editorial/`; the hourglass mark is `images/diary-mark.svg`.
 
-To run the Prakash Daries blog locally, please follow these steps:
+Status is changed through the portfolio's existing authenticated `/presence` page. The diary only displays the publicly shared status. It does not track personal device activity.
 
-1. Clone this repository: `git clone https://github.com/PrakasRavichandran/dairy-blog.git`
-2. Navigate to the project directory: `cd dairy-blog`
-3. Compile SCSS to CSS using a compiler of your choice. For example, you can use `sass` command-line tool: `sass input.scss output.css`
-4. Link the compiled CSS file to your HTML files.
-5. Open the HTML files in your preferred web browser.
-
-## Contributing
-
-Contributions are welcome! If you'd like to contribute to the Prakash Daries blog, please follow these steps:
-
-1. Fork this repository.
-2. Create a new branch: `git checkout -b my-feature`
-3. Make your modifications and improvements.
-4. Compile SCSS to CSS: `sass input.scss output.css`
-5. Commit your changes: `git commit -am 'Add my feature'`
-6. Push to the branch: `git push origin my-feature`
-7. Submit a pull request.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
-## Contact
-
-If you have any questions, suggestions, or feedback, please feel free to reach out to us.
-
-*We hope you find the Prakash Diaries Blog informative and engaging! Enjoy reading!*
-
-## Views
-
-<img src="https://visit-counter.vercel.app/counter.png?page=https%3A%2F%2Fprakashdairies.netlify.app%2F&s=40&c=00ff00&bg=00000000&no=8&ff=electrolize&tb=&ta=" alt="visits">
-
-**Status: Not ready to be used**
+The original Mria template credit and repository license are retained.

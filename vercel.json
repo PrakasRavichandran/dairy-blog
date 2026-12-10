@@ -1,4 +1,22 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/shared-activity/status",
+      "destination": "https://prakashr.vercel.app/api/presence"
+    },
+    {
+      "source": "/shared-activity/music",
+      "destination": "https://prakashr.vercel.app/api/now-playing"
+    },
+    {
+      "source": "/shared-activity/movie",
+      "destination": "https://prakashr.vercel.app/api/last-watched"
+    },
+    {
+      "source": "/shared-activity/profile",
+      "destination": "https://prakashr.vercel.app/about"
+    }
+  ]
 }

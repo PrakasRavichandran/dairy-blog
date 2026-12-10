@@ -1,134 +1,74 @@
-#-------------------------------
-# Site Settings
-title: Prakash Dairies
-logo: '/images/logo.png'
-description: Prakash Daires is a Personal blog 
-color_scheme: auto # You can choose three modes auto, light, and dark. By default, the auto mode is set, which means the user can choose the light or dark mode themself.
+title: 'Dead man tells no tale'
+logo: '/images/diary-mark.svg'
+description: 'A personal diary from a village in Trichy, Tamil Nadu. Home, memories, cinema and the days in between.'
+color_scheme: auto
 
-
-#-------------------------------
-# Navigation Settings
 menu__settings:
   menu__items:
     - title: 'Home'
       url: '/'
-    - title: 'Blog'
+    - title: 'Journal'
       url: '/blog/'
-    - title: 'Authors'
-      url: '/authors'
     - title: 'About'
       url: '/about/'
     - title: 'Contact'
       url: '/contact/'
 
-
-#-------------------------------
-# Hero Settings
 hero:
   enable: true
-  hero__title: Thoughts, stories and ideas.
-  hero__description: The most valuable treasure in the world is trust, a priceless currency that cheap people can never afford
-  hero__image: '/images/21.jpg'
+  hero__title: 'Dead man tells no tale.'
+  hero__description: 'A village boy from Trichy. A few photographs, songs, and stories I don’t want to forget.'
+  hero__image: '/images/editorial/morning.svg'
 
-
-#-------------------------------
-# Author Global Settings
 author:
   enable: true
   author__name: Prakash Ravichandran
-  author__bio: I’m a published content creator, project manager, and web developer.
-  author__avatar: /images/heros.jpg
+  author__bio: 'From a village in Trichy, Tamil Nadu. Engineering by profession; collecting memories in my own time.'
+  author__avatar: /images/hero.jpg
 
-
-#-------------------------------
-# Blog Section Settings
 blog__settings:
-  enable: false
-  blog__title: Latest Posts
-  blog__description:
-
-
-#-------------------------------
-# Videos Section Settings
+  enable: true
+  blog__title: 'From the journal'
+  blog__description: 'Notes from ordinary days, in reverse chronological order.'
 videos__settings:
   enable: false
-  videos__title: Latest Videos
-  videos__description:
-
-
-#-------------------------------
-# Tag Section Settings
 tag__settings:
   enable: false
-  tag: # To display the tag section, specify your favorite tag.
 
-
-#-------------------------------
-# Author Section Settings
 author__section:
   enable: true
-  author__section__title: My name is Prakash. 
-  author__section__description: In the orchestration of projects, I am the maestro, weaving intricate threads as a Project Manager. As an Embedded Electrical Electronics Engineer, I dive into the symphony of circuits. A gym enthusiast sculpting resilience, a blogger painting thoughts, a pianist dancing on keys, and a motivated sigma navigating life composition. Introverted by nature, yet in every silent note, a story unfolds
-  aurhor__section__button__text: More About Me
-  aurhor__section__button__link: /about
+  author__section__title: 'A little about me.'
+  author__section__description: 'I grew up in a village in Tiruchirappalli district. My work is engineering; this is where I keep the other parts of my life.'
+  aurhor__section__button__text: 'Read more'
+  aurhor__section__button__link: /about/
   author__section__big__image: /images/hero.jpg
-  author__section__small__image: /images/0000.jpg
 
-
-#-------------------------------
-# Newsletter Settings
 mailchimp__settings:
-  enable: true
-  mailchimp__title: Get interesting news
-  mailchimp__description: Subscribe to our newsletter and we’ll send you the emails of Editor Pick Posts.
-  mailchimp__identifier: forms.gle/LRzbYVK55w4H7FFHA # Add your MailChimp form identifier. For example - frnla.us6.list-manage.com/subscribe/post?u=6314d69a3f315af7ce3fb00a0&amp;id=3038727cc3
-  mailchimp__input__text: Your email address
-  mailchimp__button__text: Subscribe
-  mailchimp__background__image: /images/subscribe-bg.jpg
+  enable: false
 
-
-#-------------------------------
-# Footer Settings
-footer__description: In the darkness of a broken heart, he searched for the light that once made him feel alive
-
-
-# Social Links
+footer__description: 'Some days deserve a place to stay.'
 social:
-- {icon: "github", link: "https://github.com/PrakasRavichandran"}
-- {icon: "linkedin", link: "https://www.linkedin.com/in/prakashravichandran10"}
-- {icon: "twitter", link: "https://twitter.com/Prakash_r10"}
-# - {icon: "figma-sharp", link: "https://www.figma.com/@prakash_ui"}
-- {icon: "instagram", link: "https://www.instagram.com/prakashravichandrann"}
-- {icon: "wordpress", link: "https://prakashravichandrann.vercel.app"}
+  - {icon: 'github', link: 'https://github.com/PrakasRavichandran'}
+  - {icon: 'linkedin', link: 'https://www.linkedin.com/in/prakashravichandran10'}
+  - {icon: 'twitter', link: 'https://twitter.com/Prakash_r10'}
+  - {icon: 'instagram', link: 'https://www.instagram.com/prakashravichandrann'}
 
-
-# Example of adding a new link to the footer - {icon: "instagram", link: "https://instagram.com"}
-# Other icons can be found at https://ionicons.com/v4/
-
-
-# Footer Navigation
 footer__menu__settings:
   menu__items:
     - title: 'Home'
       url: '/'
+    - title: 'Journal'
+      url: '/blog/'
     - title: 'About'
       url: '/about/'
     - title: 'Contact'
       url: '/contact/'
-    
+    - title: 'Portfolio'
+      url: 'https://prakashr.vercel.app/'
 
-#-------------------------------
-# Contact Settings
 contact:
-  email: xjvqrpjl   # Add your form_id
-  description: Feel free to drop me a message anytime. I'm here to connect with you and hear your thoughts, questions, or just have a friendly chat. Your messages are always welcome.
+  email: xjvqrpjl
+  description: 'If something here reminded you of your own life, I’d be glad to hear from you.'
 
-
-#-------------------------------
-# Comment Section (Disqus)
-disqus-identifier: anvod-studio-test # Add your shortname for Disqus Comment. For example anvodstudio-demo
-
-
-#-------------------------------
-# Google Analytics
-google-analytics: # Add your GA Tracking Id
+disqus-identifier:
+google-analytics:

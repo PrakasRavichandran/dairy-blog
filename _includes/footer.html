@@ -1,4 +1,6 @@
 <!-- begin footer -->
+{% include diary-activity.html %}
+{% include diary-memory.html placement="footer" %}
 <footer class="footer">
   <div class="container">
     <div class="row">
@@ -9,6 +11,7 @@
             <div class="col col-4 col-d-12">
               <div class="widget-footer widget-info">
                 <h3 class="widget-info__title">{{site.data.settings.title}}</h3>
+                <p class="diary-presence"><span data-diary-status role="status">Status loading…</span></p>
                 <p class="widget-info__desc">{{site.data.settings.footer__description}}</p>
 
                 {% if site.data.settings.social %}
@@ -92,7 +95,7 @@
 
         <div class="footer__info">
           <div class="footer__info-box">
-            <div class="copyright">{{site.time | date: '%Y'}} &copy; <a href="/">{{site.data.settings.title}}</a>. Designed by <a href="https://prakashravichandran.com/">Prakash</a></div>
+            <div class="copyright">{{site.time | date: '%Y'}} &copy; <a href="/">{{site.data.settings.title}}</a>. Designed by <a href="https://prakashr.vercel.app/">Prakash</a></div>
             <div class="top" title="Top"><i class="ion ion-ios-arrow-round-up"></i></div>
           </div>
         </div>

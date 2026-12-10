@@ -3,7 +3,7 @@ layout: default
 ---
 
 <div class="container">
-  <div class="post-head">
+  <div class="post-head diary-post-head diary-style-{{ page.entry_style | default: "essay" }}">
     {% if page.video_embed %} {% assign videoInfo = ' post__info-video' %} {% endif %}
     <div class="post__info{{videoInfo}}">
 
@@ -40,7 +40,7 @@ layout: default
           {% else %}
             <a class="post__author__name" href="{{site.baseurl}}/about/">{{ site.data.settings.author.author__name }}</a>
           {% endif %}
-          <time class="post__date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date_to_string }}</time>
+          <time class="post__date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date_to_string }} · {% assign reading = content | strip_html | number_of_words | divided_by: 180 | at_least: 1 %}{{ reading }} min read</time>
         </div>
       </div>
     </div>
@@ -67,11 +67,16 @@ layout: default
 <!-- begin post -->
 <div class="container">
 
-  <article class="post">
+  <article class="post diary-entry diary-style-{{ page.entry_style | default: "essay" }}">
 
     <div class="post__content">
       {{ content }}
     </div>
+    <div class="diary-entry-end" aria-hidden="true">✦</div>
+    <nav class="diary-entry-neighbours" aria-label="Other journal entries">
+      {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>Earlier entry</small>{{ page.previous.title | escape }}</a>{% endif %}
+      {% if page.next %}<a href="{{ page.next.url | relative_url }}"><small>Later entry</small>{{ page.next.title | escape }}</a>{% endif %}
+    </nav>
 
     <div class="post__share">
       <div class="share__head">

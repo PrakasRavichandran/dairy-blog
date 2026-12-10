@@ -1,46 +1,26 @@
 ---
 layout: post
-title:  The Power of Inspiring Speeches
-description: 
+title: "People I like listening to"
+description: "From Amma's lessons about soil to Sunday pattimandram."
 date: 2024-04-09 11:50:00 +0300
 author: prakash
-image: 'https://alchetron.com/cdn/pattimandram-raja-6487b57a-cb48-45da-86e4-d7f18f4f372-resize-750.jpeg'
+image: '/images/editorial/microphone.svg'
 video_embed: false
-tags: [inspiration]
-tags_color: '#FE0083'
-featured: true
+tags: [people, tamil]
+featured: false
+entry_style: essay
 ---
 
+Amma studied agriculture. When she spoke about seeds, soil and plants, I liked listening to her. She could make something very practical sound interesting.
 
-### The Power of Inspiring Speeches
+My uncle, who was also my tuition teacher, had a similar effect on me when I was in fifth standard. He made me curious about the way a person could explain an idea.
 
-From a young age, I have had a deep appreciation for the power of words and the impact they can have on our lives. Growing up, I was fortunate to be surrounded by individuals who possessed the ability to captivate an audience with their thoughtful speeches. One of the most influential speakers in my life was my mother.
+As I grew older, I started listening to speakers outside the family. Cho Ramaswamy's political satire interested me because he mixed argument with comedy. I also listened to Seeman's speeches, and I was struck by his delivery and his use of Tamil.
 
-Being an agriculture student, my mother possessed a wealth of knowledge about plants, soil, seeds, and everything related to the field. I was always fascinated by her speeches, as she effortlessly conveyed her passion and expertise on the subject. Her teachings not only educated me but also instilled in me a love and respect for nature.
+On Sundays, our family watched pattimandram on Sun TV. I particularly liked Raja's way of supporting a point with a literary example and then making everyone laugh.
 
-Another influential speaker in my life was my tuition master, who also happened to be my uncle. Even in my 5th grade, I was amazed by his ability to deliver powerful and engaging speeches. His words not only helped me grasp complex concepts but also ignited within me a curiosity to learn more.
+And then there was Goundamani. In his comedy, a few words could expose an absurdity that a long explanation might miss.
 
+I don't have to agree with everything a person says to appreciate how they speak. I think listening to all these different voices shaped my own interest in explaining things clearly.
 
-![Cho Ramasamy](https://media.assettype.com/TNIE%2Fimport%2F2016%2F12%2F8%2Foriginal%2FTUGLAK8_17-03-2012_15_0_2.jpg)
-
-As I grew older, my interests expanded beyond academic subjects. I found myself drawn to the realm of politics, and one individual who stood out among the rest was Mr. Cho Ramasamy. Known for his bravery in speaking out against political corruption, he was the founder of Thuglak paper. What struck me the most was his unique blend of comedy and the ability to predict the political future. His speeches were not only informative but also entertaining, making them all the more impactful.
-
-![Seeman](https://qph.cf2.quoracdn.net/main-qimg-4770646cb0c39e4065d24b7497f42112-lq)
-
-Another influential figure in the political arena was Mr. Seeman, a prominent political leader associated with the NTK party. His impressive thinking capability left a lasting impression on me. I admired his courage to stand up for what he believed in and his unwavering dedication to the well-being of the Tamil people. In addition to his political endeavors, he also showcased his talent for comedy and singing, further endearing him to his supporters.
-
-
-![Pattimandram Raja](https://alchetron.com/cdn/pattimandram-raja-305b2109-b5a1-4a09-83e7-21bfb111549-resize-750.jpeg)
-
-Mr. Raja, known for his eloquent pattimandram speeches, was yet another individual who captured my attention. Every Sunday, my family and I eagerly tuned in to watch the pattimandram show on SUN TV, primarily because of him. His humble yet persuasive arguments, supported by literary evidence, made every discussion a thought-provoking experience. Moreover, he added a touch of humor to his speeches, creating a perfect blend of entertainment and enlightenment.
-
-![Goundamani](https://tamil.statusdp.com/videos/newthumbs/Comedy/11061.jpg)
-
-Lastly, Mr. Goundamani, a renowned Kollywood comedian, had a significant impact on my perception of humor and its potential to convey powerful messages. His incredibly hilarious and thought-provoking performances never failed to bring a smile to my face. What impressed me the most was his fearlessness in using his words to openly criticize political leaders. His ability to attack them head-on, without hesitation, was truly admirable.
-
-In conclusion, the power of good people's speeches cannot be underestimated. From my mother's educational speeches to the politically charged or humorous ones by Mr. Cho Ramasamy, Mr. Seeman, Mr. Raja, and Mr. Goundamani, each of these individuals has left an indelible mark on my life. It is through their words that I have gained knowledge, inspiration, and a broader understanding of the world around me.
-
-
-
-
-
+It began at home, with Amma talking about plants.
