@@ -4,7 +4,7 @@ title: "My first electrical presentation"
 description: "The day I tried to explain engineering to the whole office."
 date: "2023-10-28 12:00:00 +0530"
 author: "prakash"
-image: "/images/58.jpg"
+image: "/images/41.jpg"
 tags: ["career"]
 published: true
 featured: false

@@ -4,10 +4,13 @@ title: "To the person I haven't met yet"
 description: "A letter written in November 2023."
 date: "2023-11-04 12:00:00 +0530"
 author: "prakash"
-image: ""
+image: "https://commons.wikimedia.org/wiki/Special:FilePath/Film_Reel_on_an_IMAX_15_70_mm_Film_Projector.jpg?width=1000"
 tags: ["letter"]
 published: true
 featured: false
+image_credit: "Illustrative photograph: DiscoA340 / Wikimedia Commons, CC0 1.0"
+image_source: "https://commons.wikimedia.org/wiki/File:Film_Reel_on_an_IMAX_15_70_mm_Film_Projector.jpg"
+image_license: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 Hey,
