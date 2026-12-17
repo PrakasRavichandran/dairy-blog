@@ -79,7 +79,7 @@ function activity(){
  const box=card("Four activity cards");
  profile.activity.forEach((a,i)=>{
   const f=fields(field("Label",a.label,v=>a.label=v),field("Title",a.title,v=>a.title=v),field("Subtitle",a.detail,v=>a.detail=v),field("Link",a.url,v=>a.url=v),field("Artwork",a.image,v=>a.image=v,"image"));
-  if(i===0||i===2)f.append(field("Sync portfolio activity",a.live,v=>a.live=v,"check"));
+  f.append(field("Sync portfolio activity",a.live,v=>a.live=v,"check"));
   box.append(el("div",{className:"item-row"},para("Card "+(i+1)),f));
  });
  panel.append(box);
@@ -96,7 +96,7 @@ async function openPost(path){
 }
 function newPost(){
  if(dirty&&!confirm("Discard unpublished changes?"))return;
- const date=new Date().toISOString().slice(0,10);
+ const date=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  post={layout:"post",title:"",description:"",date:date+" 12:00:00 +0530",author:"prakash",image:"",tags:[],published:false,featured:false,status:"draft",image_credit:"",image_source:"",image_license:""};
  postPath="";postSha=null;body="";mark();render();
 }
@@ -111,26 +111,33 @@ function posts(){
  const textArea=el("textarea",{value:body,rows:18,placeholder:"Write your own memory. Markdown supports headings, links and images."});
  textArea.oninput=()=>{body=textArea.value;mark();draw();};
  const change=(k,v)=>{post[k]=v;draw();};
- const dateField=field("Publication date",post.date.slice(0,10),v=>{if(!postPath)post.date=v+" 12:00:00 +0530";},"date");
- if(postPath)dateField.querySelector("input").disabled=true;
+ const dateField=field("Publication date",post.date.slice(0,10),v=>{post.date=v+" 12:00:00 +0530";},"date");
  const f=fields(field("Title",post.title,v=>change("title",v)),dateField,field("Short description",post.description,v=>change("description",v),"long"),field("Tags (comma-separated)",post.tags.join(", "),v=>post.tags=v.split(",").map(s=>s.trim()).filter(Boolean)),field("Status",post.status||(post.published?"published":"hidden"),v=>{post.status=v;post.published=v==="published";},"select",[["published","Published"],["hidden","Hidden"],["archived","Archived"],["draft","Draft"]]),field("Feature on home",post.featured,v=>post.featured=v,"check"),field("Cover image",post.image,v=>change("image",v),"image"),field("Photo credit",post.image_credit||"",v=>post.image_credit=v),field("Photo source",post.image_source||"",v=>post.image_source=v),field("Photo license",post.image_license||"",v=>post.image_license=v));
  const insert=button("Insert image",()=>{const name=prompt("Image path (copy one from Media library)");if(name){const i=textArea.selectionStart;body=body.slice(0,i)+"\n\n![Photo]("+name+")\n\n"+body.slice(i);textArea.value=body;mark();draw();}});
  const editor=el("div",{className:"editor-grid"},el("div",{},textArea,el("div",{className:"toolbar"},insert)),preview);
- panel.append(card("Edit entry",f,para(postPath?"Original publication date and URL are retained for existing entries.":"Choose a date before creating a new entry."),editor));
+ panel.append(card("Edit entry",f,para(postPath?"Existing entry URLs remain unchanged when you edit the publication date.":"Choose a date before creating a new entry."),editor));
 }
 function media(){
  const upload=el("input",{type:"file",accept:"image/png,image/jpeg,image/webp,image/gif"});
  upload.onchange=async()=>{
   const f=upload.files[0];if(!f)return;
-  if(f.size>2000000){note("Image must be under 2 MB.");return;}
   try{
-   note("Uploading image…");const raw=new Uint8Array(await f.arrayBuffer());let s="";
+   note("Preparing image…");let image=f;
+   if(f.type!=="image/gif"&&f.size>1400000&&window.createImageBitmap){
+    const bitmap=await createImageBitmap(f);const scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));
+    const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+    const compressed=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",.82));
+    if(compressed&&compressed.size<f.size)image=new File([compressed],f.name.replace(/\.[^.]+$/,"")+".webp",{type:"image/webp"});
+   }
+   if(image.size>2000000){note("Image exceeds 2 MB. Please resize it or use a smaller GIF.");return;}
+   note("Uploading image…");const raw=new Uint8Array(await image.arrayBuffer());let s="";
    for(let i=0;i<raw.length;i+=8192)s+=String.fromCharCode(...raw.slice(i,i+8192));
-   const name=f.name.toLowerCase().replace(/[^a-z0-9_.-]/g,"-"),path="images/uploads/"+Date.now()+"-"+name;
+   const name=image.name.toLowerCase().replace(/[^a-z0-9_.-]/g,"-"),path="images/uploads/"+Date.now()+"-"+name;
    await api("file","","POST",{path,base64:btoa(s),sha:null});await loadFiles();render();note("Uploaded /"+path+" · copy its path to use it after deployment.");
   }catch(e){note(e.message);}
  };
- panel.append(card("Upload photographs",para("Original proportions are preserved. Maximum 2 MB for uploads. Click an image below to copy its path."),upload));
+ panel.append(card("Upload photographs",para("Original proportions are preserved. Large supported photos are resized automatically; maximum 2 MB after compression. Click an image below to copy its path."),upload));
  const gallery=el("div",{className:"media-grid"});
  files.filter(x=>x.startsWith("images/")).forEach(x=>{
   const b=button(x.split("/").pop(),async()=>{try{await navigator.clipboard.writeText("/"+x);note("Copied /"+x);}catch{note("/"+x);}});

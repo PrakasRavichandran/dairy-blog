@@ -1,6 +1,6 @@
 const crypto=require("node:crypto");
 const OWNER="85834102",REPO="PrakasRavichandran/dairy-blog",SESSION="__Host-diary-session",STATE="__Host-diary-state",env=process.env;
-function origin(){const v=env.DIARY_SITE_ORIGIN||"https://dairy-blog.vercel.app";const u=new URL(v);if(u.protocol!=="https:"||u.origin!==v)throw Error("Invalid origin");return v;}
+function origin(){const v=env.DIARY_SITE_ORIGIN||"https://prakashstories.vercel.app";const u=new URL(v);if(u.protocol!=="https:"||u.origin!==v)throw Error("Invalid origin");return v;}
 function ready(){return Boolean(env.DIARY_GITHUB_CLIENT_ID&&env.DIARY_GITHUB_CLIENT_SECRET&&env.DIARY_SESSION_SECRET?.length>=32&&env.DIARY_GITHUB_TOKEN);}
 function cookie(req,name){return (req.headers.cookie||"").split(/;\s*/).find(x=>x.startsWith(name+"="))?.slice(name.length+1);}
 function setCookie(name,value,age){return name+"="+value+"; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age="+age;}
@@ -26,7 +26,7 @@ function validateProfile(p){
 function validatePost(path,body){
  const m=body.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);if(!m)throw Error("Missing post metadata");const p={};
  for(const l of m[1].split(/\r?\n/)){const i=l.indexOf(":");if(i<1)throw Error("Invalid metadata");const k=l.slice(0,i);if(!["layout","title","description","date","author","image","tags","published","featured","status","image_credit","image_source","image_license"].includes(k)||Object.hasOwn(p,k))throw Error("Invalid metadata field");p[k]=JSON.parse(l.slice(i+1));}
- if(p.layout!=="post"||typeof p.title!=="string"||!p.title.trim()||p.title.length>200||typeof p.description!=="string"||p.description.length>1000||typeof p.published!=="boolean"||typeof p.featured!=="boolean"||!url(p.image,true)||!Array.isArray(p.tags)||p.tags.length>10||p.tags.some(x=>typeof x!=="string"||x.length>60)||!date(String(p.date).slice(0,10))||String(p.date).slice(0,10)!==path.slice(7,17)||p.author!=="prakash")throw Error("Invalid entry fields");
+ if(p.layout!=="post"||typeof p.title!=="string"||!p.title.trim()||p.title.length>200||typeof p.description!=="string"||p.description.length>1000||typeof p.published!=="boolean"||typeof p.featured!=="boolean"||!url(p.image,true)||!Array.isArray(p.tags)||p.tags.length>10||p.tags.some(x=>typeof x!=="string"||x.length>60)||!date(String(p.date).slice(0,10))||p.author!=="prakash")throw Error("Invalid entry fields");
  if(p.status!==undefined&&(!["published","hidden","archived","draft"].includes(p.status)||p.published!==(p.status==="published")))throw Error("Invalid publication status");
  for(const k of ["image_source","image_license"])if(p[k]!==undefined&&!url(p[k],true))throw Error("Invalid image attribution link");
  if(p.image_credit!==undefined&&(typeof p.image_credit!=="string"||p.image_credit.length>500))throw Error("Invalid image credit");

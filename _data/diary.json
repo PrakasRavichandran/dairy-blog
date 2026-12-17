@@ -41,7 +41,7 @@
     {
       "label": "Now playing",
       "title": "Music",
-      "detail": "Spotify · live when available",
+      "detail": "Music · live when available",
       "url": "https://open.spotify.com/playlist/1BvW9iA7iUYOA4YISwjSZj",
       "image": "",
       "live": true
@@ -49,10 +49,10 @@
     {
       "label": "Reading",
       "title": "My bookshelf",
-      "detail": "Literal · reading updates",
+      "detail": "Reading · live when available",
       "url": "https://literal.club/prakasravichandran",
       "image": "",
-      "live": false
+      "live": true
     },
     {
       "label": "Last watched",
@@ -65,10 +65,10 @@
     {
       "label": "Latest photo",
       "title": "Instagram",
-      "detail": "@prakashravichandrann",
+      "detail": "Portfolio photo · live when available",
       "url": "https://www.instagram.com/prakashravichandrann/",
       "image": "",
-      "live": false
+      "live": true
     }
   ],
   "moments": [
