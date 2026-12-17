@@ -2,7 +2,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const panel=$("panel"),save=$("save");
-let tab="overview",profile,profileSha,files=[],post=null,postPath="",postSha=null,body="",about="",aboutSha=null,dirty=false,busy=false;
+let tab="overview",profile,profileSha,extras={},files=[],post=null,postPath="",postSha=null,body="",about="",aboutSha=null,dirty=false,busy=false;
 const titles={overview:"Overview",posts:"Journal entries",identity:"Identity & text",appearance:"Appearance",layout:"Header, footer & layout",moments:"Life dates",activity:"Activity & presence",media:"Media library",about:"About page"};
 function el(tag,props={},...children){
  const n=document.createElement(tag);
@@ -20,7 +20,7 @@ async function api(action,path,method="GET",data){
  const r=await fetch("/api/admin?action="+action+(path?"&path="+encodeURIComponent(path):""),{method,cache:"no-store",...(data?{headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}:{})});
  const x=await r.json();if(!r.ok)throw Error(x.error||"Request failed");return x;
 }
-async function loadProfile(){const f=await api("file","_data/diary.json");profile=JSON.parse(f.text);profileSha=f.sha;}
+async function loadProfile(){const [f,x]=await Promise.all([api("file","_data/diary.json"),api("file","_data/entry-extras.json")]);profile=JSON.parse(f.text);profileSha=f.sha;extras=JSON.parse(x.text);}
 async function loadFiles(){const x=await api("files");files=x.files;if(x.truncated)note("Repository listing is incomplete.");}
 function field(label,value,change,kind="text",options=[]){
  let input;
@@ -28,7 +28,7 @@ function field(label,value,change,kind="text",options=[]){
  else if(kind==="long")input=el("textarea",{value:value||"",rows:5});
  else if(kind==="check")input=el("input",{type:"checkbox",checked:!!value});
  else input=el("input",{type:kind==="image"?"text":kind,value:value??""});
- input.addEventListener(kind==="check"||kind==="select"?"change":"input",()=>{change(kind==="check"?input.checked:input.value);mark();});
+ input.addEventListener(kind==="check"||kind==="select"?"change":"input",()=>{change(kind==="check"?input.checked:kind==="number"||kind==="range"?Number(input.value):input.value);mark();});
  const wrap=el("label",{className:"field"+(["long","image"].includes(kind)?" wide":"")+(kind==="check"?" check":"")},el("span",{text:label}),input);
  if(kind==="image"){
   const list=files.filter(p=>p.startsWith("images/"));
@@ -47,14 +47,16 @@ function links(key,title){
 }
 function identity(){
  panel.append(card("Brand & introduction",fields(
- pf("Journal name","title"),pf("Author name","name"),pf("Tagline","tagline","long"),pf("Introduction","intro","long"),pf("Site logo","logo","image"),pf("Hero photograph","heroImage","image"),pf("Image credit","heroCredit"),pf("Image source","heroSource"),pf("Image license","heroLicense"),pf("Footer text","footer","long"))));
+ pf("Journal name","title"),pf("Author name","name"),pf("Tagline","tagline","long"),pf("Introduction","intro","long"),pf("Site logo","logo","image"),pf("Hero photograph","heroImage","image"),pf("Image credit","heroCredit"),pf("Image source","heroSource"),pf("Image license","heroLicense"),pf("Footer text","footer","long"),pf("About section title","authorTitle"),pf("About section text","authorText","long"),pf("About section photograph","authorImage","image"))));
 }
 function appearance(){
  const sample=el("div",{className:"sample"},el("p",{className:"eyebrow",text:"PREVIEW"}),el("h2",{text:profile.title}),para(profile.tagline));
- function redraw(){sample.style.borderColor=profile.accent;sample.querySelector("h2").style.fontFamily=profile.font==="serif"?"Georgia":profile.font==="mono"?"monospace":"system-ui";sample.style.background=profile.theme==="dark"?"#141d29":profile.theme==="light"?"#fff":"var(--paper)";sample.style.color=profile.theme==="dark"?"#e8edf4":profile.theme==="light"?"#252c32":"var(--ink)";sample.style.boxShadow=profile.surface==="flat"?"none":"0 8px 24px #0002";}
+ function redraw(){sample.style.borderColor=profile.accent;sample.querySelector("h2").style.fontFamily=profile.font==="serif"||profile.font==="original"?"Georgia":profile.font==="mono"?"monospace":"system-ui";sample.style.background=profile.theme==="dark"?"#141d29":profile.theme==="light"?"#fff":"var(--paper)";sample.style.color=profile.theme==="dark"?"#e8edf4":profile.theme==="light"?"#252c32":"var(--ink)";sample.style.boxShadow=profile.surface==="flat"?"none":"0 8px 24px #0002";}
  redraw();
- const choices=fields(field("Theme",profile.theme,v=>{profile.theme=v;redraw();},"select",[["auto","Follow device (system)"],["light","Light"],["dark","Dark"]]),field("Surface",profile.surface,v=>{profile.surface=v;redraw();},"select",[["paper","Editorial paper"],["glass","Frosted glass"],["flat","Minimal"]]),field("Typography",profile.font,v=>{profile.font=v;redraw();},"select",[["serif","Editorial serif"],["sans","Modern sans"],["mono","Monospace"]]),field("Accent colour",profile.accent,v=>{profile.accent=v;redraw();},"color"),pf("Optional background image","background","image"));
+ const choices=fields(field("Theme",profile.theme,v=>{profile.theme=v;redraw();},"select",[["auto","Follow device (system)"],["light","Light"],["dark","Dark"]]),field("Surface",profile.surface,v=>{profile.surface=v;redraw();},"select",[["paper","Editorial paper"],["glass","Frosted glass"],["flat","Minimal"]]),field("Typography",profile.font,v=>{profile.font=v;redraw();},"select",[["original","Original Noto serif / sans"],["serif","Georgia serif"],["sans","Modern sans"],["mono","Monospace"]]),field("Accent colour",profile.accent,v=>{profile.accent=v;redraw();},"color"),pf("Optional background image","background","image"),pf("Background design","backgroundStyle","select",[["doodle","Memory doodles"],["paper","Notebook lines"],["none","None"]]),pf("Doodle opacity (0–35%)","backgroundOpacity","number"),pf("Photo framing","cardFit","select",[["contain","Fit entire photograph (no crop)"],["cover","Fill the frame (crop)"]]));
  panel.append(card("Appearance",choices,sample));
+ const art=el("img",{src:profile.footerArt,alt:"Footer artwork preview"});art.style.width="min(100%,245px)";art.style.margin="14px auto";
+ panel.append(card("Footer memory animation",fields(field("Footer SVG or image",profile.footerArt,v=>{profile.footerArt=v;art.src=v;},"image"),pf("Size (100–340 px)","footerArtSize","number"),pf("Show footer artwork","showFooterArt","check"),pf("Animate heart and rings","footerAnimation","check")),art,para("The built-in memory heart reacts to hover and tap. A replacement SVG or image fits the same frame.")));
 }
 function layout(){
  panel.append(links("nav","Header navigation"),links("footerLinks","Footer navigation"));
@@ -62,7 +64,7 @@ function layout(){
  profile.homeOrder.forEach((x,i)=>order.append(el("div",{className:"order-row"},el("span",{text:x}),button("↑",()=>move(profile.homeOrder,i,-1)),button("↓",()=>move(profile.homeOrder,i,1)))));
  panel.append(order);
  const list=[["Hero label","heroKicker"],["Hero button","heroButton"],["Featured label","featuredKicker"],["Featured title","featuredTitle"],["Life dates label","lifeKicker"],["Life dates title","lifeTitle"],["Activity label","activityKicker"],["Activity title","activityTitle"],["Recent label","recentKicker"],["Recent title","recentTitle"],["Journal title","journalTitle"],["Journal description","journalIntro"],["Life dates description","momentsIntro"]].map(([l,k])=>pf(l,k));
- for(const k of ["showHero","showFeatured","showMilestones","showActivity","showRecent","showMemories","showPresence"])list.push(pf(k.replace(/([A-Z])/g," $1"),k,"check"));
+ for(const k of ["showHero","showFeatured","showMilestones","showActivity","showRecent","showMemories","showPresence","showAuthor"])list.push(pf(k.replace(/([A-Z])/g," $1"),k,"check"));
  panel.append(card("Section titles & visibility",fields(...list)));
 }
 function moments(){
@@ -92,12 +94,12 @@ function parsePost(s){
 async function openPost(path){
  if(dirty&&!confirm("Discard unpublished changes?"))return;
  const f=await api("file",path),x=parsePost(f.text);
- post=x.p;body=x.body;postPath=path;postSha=f.sha;dirty=false;render();note("Loaded entry from main.");
+ post=x.p;const defaults=extras[path.slice(7,17)]||{};post.quote??=defaults.quote||post.description;post.videos??=defaults.videos||[];body=x.body;postPath=path;postSha=f.sha;dirty=false;render();note("Loaded entry from main.");
 }
 function newPost(){
  if(dirty&&!confirm("Discard unpublished changes?"))return;
  const date=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
- post={layout:"post",title:"",description:"",date:date+" 12:00:00 +0530",author:"prakash",image:"",tags:[],published:false,featured:false,status:"draft",image_credit:"",image_source:"",image_license:""};
+ post={layout:"post",title:"",description:"",date:date+" 12:00:00 +0530",author:"prakash",image:"",tags:["reflection"],quote:"",videos:[],published:false,featured:false,status:"draft",image_credit:"",image_source:"",image_license:""};
  postPath="";postSha=null;body="";mark();render();
 }
 function posts(){
@@ -106,13 +108,13 @@ function posts(){
  panel.append(card("Entries",el("div",{className:"toolbar"},select,button("＋ New entry",newPost)),para("Hidden, archived and draft entries are unpublished on the site after deployment. Git history is retained.")));
  if(!post)return;
  const preview=el("div",{className:"preview"});
- function draw(){preview.replaceChildren(el("h2",{text:post.title||"Untitled"}),para(post.description||""));if(post.image)preview.append(el("img",{src:post.image,alt:"Cover preview"}));preview.append(el("div",{text:body}));}
+ function draw(){preview.replaceChildren(el("h2",{text:post.title||"Untitled"}),para(post.description||""));if(post.image)preview.append(el("img",{src:post.image,alt:"Cover preview"}));if(post.quote)preview.append(el("blockquote",{text:"“"+post.quote+"”"}));preview.append(el("div",{text:body}));if(post.videos?.length)preview.append(para(post.videos.length+" embedded video(s)"));}
  draw();
  const textArea=el("textarea",{value:body,rows:18,placeholder:"Write your own memory. Markdown supports headings, links and images."});
  textArea.oninput=()=>{body=textArea.value;mark();draw();};
  const change=(k,v)=>{post[k]=v;draw();};
  const dateField=field("Publication date",post.date.slice(0,10),v=>{post.date=v+" 12:00:00 +0530";},"date");
- const f=fields(field("Title",post.title,v=>change("title",v)),dateField,field("Short description",post.description,v=>change("description",v),"long"),field("Tags (comma-separated)",post.tags.join(", "),v=>post.tags=v.split(",").map(s=>s.trim()).filter(Boolean)),field("Status",post.status||(post.published?"published":"hidden"),v=>{post.status=v;post.published=v==="published";},"select",[["published","Published"],["hidden","Hidden"],["archived","Archived"],["draft","Draft"]]),field("Feature on home",post.featured,v=>post.featured=v,"check"),field("Cover image",post.image,v=>change("image",v),"image"),field("Photo credit",post.image_credit||"",v=>post.image_credit=v),field("Photo source",post.image_source||"",v=>post.image_source=v),field("Photo license",post.image_license||"",v=>post.image_license=v));
+ const f=fields(field("Title",post.title,v=>change("title",v)),dateField,field("Short description",post.description,v=>change("description",v),"long"),field("Tags (comma-separated)",post.tags.join(", "),v=>post.tags=v.split(",").map(s=>s.trim()).filter(Boolean)),field("Status",post.status||(post.published?"published":"hidden"),v=>{post.status=v;post.published=v==="published";},"select",[["published","Published"],["hidden","Hidden"],["archived","Archived"],["draft","Draft"]]),field("Feature on home",post.featured,v=>post.featured=v,"check"),field("Cover image",post.image,v=>change("image",v),"image"),field("Photo credit",post.image_credit||"",v=>post.image_credit=v),field("Photo source",post.image_source||"",v=>post.image_source=v),field("Photo license",post.image_license||"",v=>post.image_license=v),field("Memory quote",post.quote||"",v=>change("quote",v),"long"),field("YouTube links or IDs (one per line)",(post.videos||[]).map(x=>"https://youtu.be/"+x).join("\n"),v=>{post.videos=v.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean).map(s=>{if(/^[-_a-zA-Z0-9]{11}$/.test(s))return s;try{const u=new URL(s);if(u.hostname==="youtu.be")return u.pathname.slice(1);if(["youtube.com","www.youtube.com","www.youtube-nocookie.com","m.youtube.com"].includes(u.hostname))return u.searchParams.get("v")||u.pathname.split("/").pop();}catch{}return s;});},"long"));
  const insert=button("Insert image",()=>{const name=prompt("Image path (copy one from Media library)");if(name){const i=textArea.selectionStart;body=body.slice(0,i)+"\n\n![Photo]("+name+")\n\n"+body.slice(i);textArea.value=body;mark();draw();}});
  const editor=el("div",{className:"editor-grid"},el("div",{},textArea,el("div",{className:"toolbar"},insert)),preview);
  panel.append(card("Edit entry",f,para(postPath?"Existing entry URLs remain unchanged when you edit the publication date.":"Choose a date before creating a new entry."),editor));
@@ -189,8 +191,8 @@ window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.return
 (async()=>{
  try{
   const session=await api("session"),error=new URLSearchParams(location.search).get("error");
-  if(!session.authenticated){$("gate-note").textContent=!session.configured?"Owner authentication needs production configuration.":error==="denied"?"Only Prakash’s GitHub account may access this workspace.":"Sign in with the owner's GitHub account.";$("login").hidden=!session.configured;return;}
+  if(!session.authenticated){$("gate-note").textContent=!session.configured?"GitHub sign-in is not configured on this deployment.":error==="denied"?"Only Prakash’s GitHub account may access this workspace.":"Sign in with the owner's GitHub account.";$("login").hidden=!session.configured;if(!session.configured){$("setup-help").hidden=false;$("setup-missing").textContent=(session.missing||[]).join(" · ");$("setup-callback").textContent=session.siteOrigin+"/api/admin?action=callback";}return;}
   await Promise.all([loadProfile(),loadFiles()]);$("gate").hidden=true;$("workspace").hidden=false;render();
- }catch(e){$("gate-note").textContent=e.message;}
+ }catch(e){$("gate-note").textContent="Could not reach the owner authentication service. Open the production diary URL and retry.";$("setup-help").hidden=false;}
 })();
 })();

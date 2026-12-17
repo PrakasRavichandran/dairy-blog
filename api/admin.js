@@ -1,32 +1,36 @@
 const crypto=require("node:crypto");
 const OWNER="85834102",REPO="PrakasRavichandran/dairy-blog",SESSION="__Host-diary-session",STATE="__Host-diary-state",env=process.env;
 function origin(){const v=env.DIARY_SITE_ORIGIN||"https://prakashstories.vercel.app";const u=new URL(v);if(u.protocol!=="https:"||u.origin!==v)throw Error("Invalid origin");return v;}
-function ready(){return Boolean(env.DIARY_GITHUB_CLIENT_ID&&env.DIARY_GITHUB_CLIENT_SECRET&&env.DIARY_SESSION_SECRET?.length>=32&&env.DIARY_GITHUB_TOKEN);}
+function missingConfig(){return ["DIARY_GITHUB_CLIENT_ID","DIARY_GITHUB_CLIENT_SECRET","DIARY_SESSION_SECRET","DIARY_GITHUB_TOKEN"].filter(k=>!env[k]||k==="DIARY_SESSION_SECRET"&&env[k].length<32);}
+function ready(){return missingConfig().length===0;}
 function cookie(req,name){return (req.headers.cookie||"").split(/;\s*/).find(x=>x.startsWith(name+"="))?.slice(name.length+1);}
 function setCookie(name,value,age){return name+"="+value+"; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age="+age;}
 function sign(v){return crypto.createHmac("sha256",env.DIARY_SESSION_SECRET).update("diary:"+v).digest("base64url");}
 function encode(value,seconds){const s=Buffer.from(JSON.stringify({...value,exp:Date.now()+seconds*1000})).toString("base64url");return s+"."+sign(s);}
 function decode(token){if(!ready()||!token)return null;const [s,tag,extra]=token.split(".");if(!s||!tag||extra!==undefined)return null;const a=Buffer.from(tag),b=Buffer.from(sign(s));if(a.length!==b.length||!crypto.timingSafeEqual(a,b))return null;try{const v=JSON.parse(Buffer.from(s,"base64url").toString());return v.exp>Date.now()?v:null;}catch{return null;}}
 function owner(req){const s=decode(cookie(req,SESSION));return s?.kind==="session"&&s.id===OWNER?s:null;}
-function safePath(path){return path==="_data/diary.json"||path==="_pages/about.md"||/^_posts\/\d{4}-\d{2}-\d{2}-[a-zA-Z0-9_ '’-]+\.(?:md|markdown)$/.test(path);}
+function safePath(path){return path==="_data/diary.json"||path==="_data/entry-extras.json"||path==="_pages/about.md"||/^_posts\/\d{4}-\d{2}-\d{2}-[a-zA-Z0-9_ '’-]+\.(?:md|markdown)$/.test(path);}
 function imagePath(path){return /^images\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.(?:png|jpe?g|webp|gif)$/i.test(path);}
 function url(v,empty=false){return typeof v==="string"&&v.length<1500&&((empty&&v==="")||/^https:\/\/[^\s"'<>]+$/.test(v)||/^\/(?!\/)[a-zA-Z0-9_./%?&=+#~-]*$/.test(v));}
 function date(v){return typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;}
 function validateProfile(p){
-  for(const k of ["title","name","tagline","intro","footer","customStatus","heroCredit","heroKicker","heroButton","featuredTitle","featuredKicker","lifeTitle","lifeKicker","activityTitle","activityKicker","recentTitle","recentKicker","journalTitle","journalIntro","momentsIntro"]){if(typeof p[k]!=="string"||p[k].length>4000)throw Error("Invalid "+k);}
+  for(const k of ["title","name","tagline","intro","footer","customStatus","heroCredit","heroKicker","heroButton","featuredTitle","featuredKicker","lifeTitle","lifeKicker","activityTitle","activityKicker","recentTitle","recentKicker","journalTitle","journalIntro","momentsIntro","authorTitle","authorText"]){if(typeof p[k]!=="string"||p[k].length>4000)throw Error("Invalid "+k);}
   if(!p.title.trim()||!p.name.trim())throw Error("Site name required");
-  if(!["auto","dark","light"].includes(p.theme)||!["paper","glass","flat"].includes(p.surface)||!["serif","sans","mono"].includes(p.font)||!["portfolio","online","offline","custom"].includes(p.presence)||!/^#[0-9a-f]{6}$/i.test(p.accent))throw Error("Invalid appearance");
-  for(const k of ["showActivity","showMemories","showMilestones","showHero","showFeatured","showRecent","showPresence"])if(typeof p[k]!=="boolean")throw Error("Invalid visibility");
-  for(const k of ["logo","background","heroImage","heroSource","heroLicense"])if(!url(p[k],k!=="logo"))throw Error("Invalid image or link");
+  if(!["auto","dark","light"].includes(p.theme)||!["paper","glass","flat"].includes(p.surface)||!["original","serif","sans","mono"].includes(p.font)||!["portfolio","online","offline","custom"].includes(p.presence)||!/^#[0-9a-f]{6}$/i.test(p.accent))throw Error("Invalid appearance");
+  for(const k of ["showActivity","showMemories","showMilestones","showHero","showFeatured","showRecent","showPresence","showAuthor","showFooterArt","footerAnimation"])if(typeof p[k]!=="boolean")throw Error("Invalid visibility");
+  for(const k of ["logo","background","heroImage","heroSource","heroLicense","authorImage","footerArt"])if(!url(p[k],k!=="logo"))throw Error("Invalid image or link");
   for(const k of ["nav","footerLinks"])if(!Array.isArray(p[k])||p[k].length>12||p[k].some(x=>typeof x.label!=="string"||x.label.length>100||!url(x.url)))throw Error("Invalid navigation");
-  if(!Array.isArray(p.homeOrder)||p.homeOrder.length!==5||new Set(p.homeOrder).size!==5||p.homeOrder.some(x=>!["hero","featured","moments","activity","recent"].includes(x)))throw Error("Invalid section order");
+  if(!Array.isArray(p.homeOrder)||p.homeOrder.length!==6||new Set(p.homeOrder).size!==6||p.homeOrder.some(x=>!["hero","featured","moments","activity","recent","author"].includes(x)))throw Error("Invalid section order");
+  if(!["doodle","paper","none"].includes(p.backgroundStyle)||!Number.isInteger(p.backgroundOpacity)||p.backgroundOpacity<0||p.backgroundOpacity>35||!["contain","cover"].includes(p.cardFit)||!Number.isInteger(p.footerArtSize)||p.footerArtSize<100||p.footerArtSize>340||p.showFooterArt&&!p.footerArt)throw Error("Invalid artwork or image settings");
   if(!Array.isArray(p.moments)||p.moments.length>250||p.moments.some(x=>!date(x.date)||typeof x.emoji!=="string"||x.emoji.length>40||typeof x.title!=="string"||!x.title.trim()||x.title.length>180||typeof x.note!=="string"||x.note.length>1500||typeof x.visible!=="boolean"))throw Error("Invalid life date");
   if(!Array.isArray(p.activity)||p.activity.length!==4||p.activity.some(x=>typeof x.label!=="string"||x.label.length>100||typeof x.title!=="string"||x.title.length>180||typeof x.detail!=="string"||x.detail.length>500||!url(x.url)||!url(x.image,true)||typeof x.live!=="boolean"))throw Error("Invalid activity");
 }
 function validatePost(path,body){
  const m=body.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);if(!m)throw Error("Missing post metadata");const p={};
- for(const l of m[1].split(/\r?\n/)){const i=l.indexOf(":");if(i<1)throw Error("Invalid metadata");const k=l.slice(0,i);if(!["layout","title","description","date","author","image","tags","published","featured","status","image_credit","image_source","image_license"].includes(k)||Object.hasOwn(p,k))throw Error("Invalid metadata field");p[k]=JSON.parse(l.slice(i+1));}
- if(p.layout!=="post"||typeof p.title!=="string"||!p.title.trim()||p.title.length>200||typeof p.description!=="string"||p.description.length>1000||typeof p.published!=="boolean"||typeof p.featured!=="boolean"||!url(p.image,true)||!Array.isArray(p.tags)||p.tags.length>10||p.tags.some(x=>typeof x!=="string"||x.length>60)||!date(String(p.date).slice(0,10))||p.author!=="prakash")throw Error("Invalid entry fields");
+ for(const l of m[1].split(/\r?\n/)){const i=l.indexOf(":");if(i<1)throw Error("Invalid metadata");const k=l.slice(0,i);if(!["layout","title","description","date","author","image","tags","published","featured","status","image_credit","image_source","image_license","quote","videos"].includes(k)||Object.hasOwn(p,k))throw Error("Invalid metadata field");p[k]=JSON.parse(l.slice(i+1));}
+ if(p.layout!=="post"||typeof p.title!=="string"||!p.title.trim()||p.title.length>200||typeof p.description!=="string"||p.description.length>1000||typeof p.published!=="boolean"||typeof p.featured!=="boolean"||!url(p.image,true)||!Array.isArray(p.tags)||p.tags.length<1||p.tags.length>10||p.tags.some(x=>typeof x!=="string"||x.length>60)||!date(String(p.date).slice(0,10))||p.author!=="prakash")throw Error("Invalid entry fields");
+ if(p.quote!==undefined&&(typeof p.quote!=="string"||p.quote.length>1000))throw Error("Invalid quote");
+ if(p.videos!==undefined&&(!Array.isArray(p.videos)||p.videos.length>20||p.videos.some(v=>typeof v!=="string"||!/^[-_a-zA-Z0-9]{11}$/.test(v))))throw Error("Invalid YouTube video IDs");
  if(p.status!==undefined&&(!["published","hidden","archived","draft"].includes(p.status)||p.published!==(p.status==="published")))throw Error("Invalid publication status");
  for(const k of ["image_source","image_license"])if(p[k]!==undefined&&!url(p[k],true))throw Error("Invalid image attribution link");
  if(p.image_credit!==undefined&&(typeof p.image_credit!=="string"||p.image_credit.length>500))throw Error("Invalid image credit");
@@ -36,9 +40,10 @@ const endpoint=path=>"/contents/"+path.split("/").map(encodeURIComponent).join("
 async function github(path,init={}){return fetch("https://api.github.com/repos/"+REPO+path,{...init,headers:{Authorization:"Bearer "+env.DIARY_GITHUB_TOKEN,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},signal:AbortSignal.timeout(12000)});}
 module.exports=async(req,res)=>{
  res.setHeader("Cache-Control","private, no-store");res.setHeader("X-Content-Type-Options","nosniff");const action=req.query.action||"session",redirect=path=>{res.setHeader("Location",path);return res.status(303).end();};
- if(req.method==="GET"&&action==="session")return res.status(200).json({configured:ready(),authenticated:!!owner(req)});
+ if(req.method==="GET"&&action==="session")return res.status(200).json({configured:ready(),authenticated:!!owner(req),missing:missingConfig(),siteOrigin:origin()});
  if(!ready()){if(action==="login"||action==="callback")return redirect("/admin/?error=setup");return res.status(503).json({error:"Owner setup required."});}
  if(req.method==="GET"&&action==="login"){
+  if(req.headers.host!==new URL(origin()).host)return redirect(origin()+"/api/admin?action=login");
   const state=crypto.randomBytes(24).toString("base64url"),verifier=crypto.randomBytes(32).toString("base64url"),challenge=crypto.createHash("sha256").update(verifier).digest("base64url");
   res.setHeader("Set-Cookie",setCookie(STATE,encode({kind:"oauth",state,verifier},600),600));return redirect("https://github.com/login/oauth/authorize?"+new URLSearchParams({client_id:env.DIARY_GITHUB_CLIENT_ID,redirect_uri:origin()+"/api/admin?action=callback",state,scope:"read:user",code_challenge:challenge,code_challenge_method:"S256"}));
  }
@@ -57,12 +62,12 @@ module.exports=async(req,res)=>{
  if(req.method==="POST"&&action==="logout"){res.setHeader("Set-Cookie",setCookie(SESSION,"",0));return res.status(200).json({ok:true});}
  if(!owner(req))return res.status(401).json({error:"Owner sign-in required."});
  try{
-  if(req.method==="GET"&&action==="files"){const r=await github("/git/trees/main?recursive=1");if(!r.ok)throw Error();const x=await r.json();return res.status(200).json({files:x.tree.filter(f=>f.type==="blob"&&(safePath(f.path)||imagePath(f.path)||f.path==="images/diary-mark.svg")).map(f=>f.path),truncated:!!x.truncated});}
+  if(req.method==="GET"&&action==="files"){const r=await github("/git/trees/main?recursive=1");if(!r.ok)throw Error();const x=await r.json();return res.status(200).json({files:x.tree.filter(f=>f.type==="blob"&&(safePath(f.path)||imagePath(f.path)||/^images\/[a-zA-Z0-9_.-]+\.svg$/.test(f.path))).map(f=>f.path),truncated:!!x.truncated});}
   if(req.method==="GET"&&action==="file"){const path=req.query.path;if(typeof path!=="string"||!safePath(path))return res.status(400).json({error:"Invalid file."});const r=await github(endpoint(path)+"?ref=main");if(!r.ok)return res.status(r.status===404?404:502).json({error:"Entry unavailable."});const f=await r.json();if(f.encoding!=="base64")throw Error();return res.status(200).json({text:Buffer.from(f.content,"base64").toString("utf8"),sha:f.sha});}
   if(req.method==="POST"&&action==="file"){
    const {path,text,base64,sha}=typeof req.body==="string"?JSON.parse(req.body):req.body||{};if(typeof path!=="string"||sha!=null&&!/^[a-f0-9]{40}$/i.test(sha))return res.status(400).json({error:"Invalid path or revision."});
    let content;
-   if(safePath(path)&&typeof text==="string"&&Buffer.byteLength(text)<=500000){try{if(path==="_data/diary.json")validateProfile(JSON.parse(text));else if(path.startsWith("_posts/"))validatePost(path,text);else if(!/^---\nlayout: page\ntitle: About\npermalink: \/about\/\n---\n/.test(text))throw Error("Invalid About page");}catch(e){return res.status(400).json({error:e.message});}content=Buffer.from(text).toString("base64");}
+   if(safePath(path)&&path!=="_data/entry-extras.json"&&typeof text==="string"&&Buffer.byteLength(text)<=500000){try{if(path==="_data/diary.json")validateProfile(JSON.parse(text));else if(path.startsWith("_posts/"))validatePost(path,text);else if(!/^---\nlayout: page\ntitle: About\npermalink: \/about\/\n---\n/.test(text))throw Error("Invalid About page");}catch(e){return res.status(400).json({error:e.message});}content=Buffer.from(text).toString("base64");}
    else if(imagePath(path)&&typeof base64==="string"&&base64.length<2800000&&/^[A-Za-z0-9+/]+={0,2}$/.test(base64)){const b=Buffer.from(base64,"base64");if(!validImage(path,b))return res.status(400).json({error:"Invalid image. Maximum 2 MB."});content=b.toString("base64");}
    else return res.status(400).json({error:"Unsupported file."});
    const r=await github(endpoint(path),{method:"PUT",body:JSON.stringify({message:"diary: update "+path,content,branch:"main",...(sha?{sha}:{})})});if(!r.ok)return res.status([409,422].includes(r.status)?409:502).json({error:[409,422].includes(r.status)?"Revision conflict. Reload before saving.":"GitHub publish failed."});const x=await r.json();return res.status(200).json({ok:true,sha:x.content?.sha,commit:x.commit?.sha});
