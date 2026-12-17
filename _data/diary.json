@@ -5,23 +5,27 @@
   "intro": "I grew up in a village in Tamil Nadu. I work with circuits and machines, but my mind often wanders to music, cinema, home and the people I miss. These are the things I want to remember.",
   "logo": "/images/diary-mark.svg",
   "theme": "auto",
-  "accent": "#4787ad",
+  "accent": "#b47780",
   "surface": "paper",
   "background": "",
-  "font": "serif",
+  "font": "original",
   "footer": "Not everything needs to become a story. Some things are simply worth remembering.",
   "presence": "portfolio",
   "customStatus": "",
   "showActivity": true,
   "showMemories": true,
   "showMilestones": true,
-  "heroImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Agricultural_farm.JPG?width=1000",
-  "heroCredit": "Illustrative photograph: Nandhinikandhasamy / Wikimedia Commons, CC BY-SA 4.0",
-  "heroSource": "https://commons.wikimedia.org/wiki/File:Agricultural_farm.JPG",
-  "heroLicense": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "heroImage": "/images/21.jpg",
+  "heroCredit": "",
+  "heroSource": "",
+  "heroLicense": "",
   "nav": [
     {
-      "label": "Journal",
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "Blog",
       "url": "/blog/"
     },
     {
@@ -33,31 +37,31 @@
       "url": "/about/"
     },
     {
-      "label": "Portfolio",
-      "url": "https://prakashr.vercel.app/"
+      "label": "Contact",
+      "url": "/contact/"
     }
   ],
   "activity": [
     {
-      "label": "Now playing",
-      "title": "Music",
-      "detail": "Music · live when available",
+      "label": "Last played",
+      "title": "Spotify",
+      "detail": "Music I listen to",
       "url": "https://open.spotify.com/playlist/1BvW9iA7iUYOA4YISwjSZj",
-      "image": "",
+      "image": "/images/music.jpg",
       "live": true
     },
     {
       "label": "Reading",
-      "title": "My bookshelf",
-      "detail": "Reading · live when available",
+      "title": "Reading",
+      "detail": "Literal",
       "url": "https://literal.club/prakasravichandran",
       "image": "",
       "live": true
     },
     {
       "label": "Last watched",
-      "title": "Film journal",
-      "detail": "Trakt · live when available",
+      "title": "Last watched",
+      "detail": "Trakt",
       "url": "https://trakt.tv/users/prakashravichandran/history",
       "image": "",
       "live": true
@@ -65,7 +69,7 @@
     {
       "label": "Latest photo",
       "title": "Instagram",
-      "detail": "Portfolio photo · live when available",
+      "detail": "Latest photograph",
       "url": "https://www.instagram.com/prakashravichandrann/",
       "image": "",
       "live": true
@@ -87,17 +91,17 @@
       "visible": true
     }
   ],
-  "heroKicker": "Personal journal · Tamil Nadu",
+  "heroKicker": "A personal diary · Tamil Nadu",
   "heroButton": "Open the journal",
-  "featuredTitle": "Some pages I return to",
+  "featuredTitle": "Featured stories",
   "featuredKicker": "From the notebook",
   "lifeTitle": "Life, in moments",
   "lifeKicker": "Dates I remember",
   "activityTitle": "Activity",
   "activityKicker": "Life lately",
-  "recentTitle": "Latest pages",
+  "recentTitle": "Latest posts",
   "recentKicker": "Recent entries",
-  "journalTitle": "Journal",
+  "journalTitle": "Blog",
   "journalIntro": "Memories, films, music and things I am still learning.",
   "momentsIntro": "Some dates stay with me for reasons that a calendar cannot explain.",
   "showHero": true,
@@ -107,9 +111,10 @@
   "homeOrder": [
     "hero",
     "featured",
+    "recent",
     "moments",
     "activity",
-    "recent"
+    "author"
   ],
   "footerLinks": [
     {
@@ -124,5 +129,16 @@
       "label": "Portfolio ↗",
       "url": "https://prakashr.vercel.app/"
     }
-  ]
+  ],
+  "backgroundStyle": "doodle",
+  "backgroundOpacity": 15,
+  "footerArt": "/images/memory-heart.svg",
+  "footerArtSize": 245,
+  "footerAnimation": true,
+  "showFooterArt": true,
+  "cardFit": "contain",
+  "showAuthor": true,
+  "authorTitle": "A little about me",
+  "authorImage": "/images/hero.jpg",
+  "authorText": "I am Prakash, a village boy from Tiruchirappalli. This is where I keep the little things that stayed with me — home, people, songs, films and memories."
 }
