@@ -133,7 +133,7 @@
   "backgroundStyle": "doodle",
   "backgroundOpacity": 15,
   "footerArt": "/images/memory-heart.svg",
-  "footerArtSize": 245,
+  "footerArtSize": 285,
   "footerAnimation": true,
   "showFooterArt": true,
   "cardFit": "contain",

@@ -9,7 +9,16 @@ const closeMenu=()=>{nav.dataset.open="false";menu.setAttribute("aria-expanded",
 menu.onclick=()=>{const open=nav.dataset.open!=="true";nav.dataset.open=String(open);menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation");};
 document.addEventListener("click",e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))closeMenu();});document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();}});
 const top=document.getElementById("back-top");if(top)top.onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
-for(const b of document.querySelectorAll(".memory-heart-stage")){let timer;b.onclick=()=>{if(b.dataset.motion==="false")return;clearTimeout(timer);b.dataset.active="true";b.setAttribute("aria-pressed","true");timer=setTimeout(()=>{b.dataset.active="false";b.setAttribute("aria-pressed","false");},2600);};}
+for(const b of document.querySelectorAll(".memory-heart-stage")){
+ let timer;
+ const hover=on=>{b.dataset.hover=String(on);};
+ b.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"&&b.dataset.motion!=="false")hover(true);});
+ b.addEventListener("pointerleave",()=>hover(false));b.addEventListener("pointercancel",()=>hover(false));
+ b.addEventListener("focus",()=>{if(b.matches(":focus-visible")&&b.dataset.motion!=="false")hover(true);});
+ b.addEventListener("blur",()=>hover(false));
+ b.onclick=()=>{if(b.dataset.motion==="false")return;clearTimeout(timer);b.dataset.active="false";void b.offsetWidth;b.dataset.active="true";b.setAttribute("aria-pressed","true");timer=setTimeout(()=>{b.dataset.active="false";b.setAttribute("aria-pressed","false");},3900);};
+ if("IntersectionObserver" in window){new IntersectionObserver(entries=>{b.dataset.offscreen=String(!entries[0].isIntersecting);},{rootMargin:"60px"}).observe(b);}
+}
 const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),get=k=>today.find(x=>x.type===k)?.value,mmdd=get("month")+"-"+get("day"),year=Number(get("year"));
 if(settings.showMemories){const hits=[...posts,...settings.moments.filter(m=>m.visible).map(m=>({...m,url:"/moments/"}))].filter(p=>p.date.slice(5)===mmdd&&Number(p.date.slice(0,4))<year);
  for(const node of document.querySelectorAll("[data-memory]")){node.hidden=false;const label=document.createElement("strong");label.textContent="On this day";node.append(label,document.createTextNode(" · "));if(!hits.length){const a=document.createElement("a");a.href="/moments/";a.textContent="Explore your memories";node.append(a);}else hits.forEach((p,i)=>{if(i)node.append(document.createTextNode(" · "));const a=document.createElement("a");a.href=p.url;a.textContent=p.title+" ("+(year-Number(p.date.slice(0,4)))+" years ago)";node.append(a);});}}
