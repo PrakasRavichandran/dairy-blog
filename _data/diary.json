@@ -1,0 +1,90 @@
+{
+  "title": "Dead Man Tells No Tale",
+  "name": "Prakash Ravichandran",
+  "tagline": "A village boy from Tiruchirappalli, still collecting ordinary moments.",
+  "intro": "I grew up in a village in Tamil Nadu. I work with circuits and machines, but my mind often wanders to music, cinema, home and the people I miss. These are the things I want to remember.",
+  "logo": "/images/diary-mark.svg",
+  "theme": "auto",
+  "accent": "#4787ad",
+  "surface": "paper",
+  "background": "",
+  "font": "serif",
+  "footer": "Not everything needs to become a story. Some things are simply worth remembering.",
+  "presence": "portfolio",
+  "customStatus": "",
+  "showActivity": true,
+  "showMemories": true,
+  "showMilestones": true,
+  "heroImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Agricultural_farm.JPG?width=1000",
+  "heroCredit": "Illustrative photograph: Nandhinikandhasamy / Wikimedia Commons, CC BY-SA 4.0",
+  "heroSource": "https://commons.wikimedia.org/wiki/File:Agricultural_farm.JPG",
+  "heroLicense": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "nav": [
+    {
+      "label": "Journal",
+      "url": "/blog/"
+    },
+    {
+      "label": "Life dates",
+      "url": "/moments/"
+    },
+    {
+      "label": "About",
+      "url": "/about/"
+    },
+    {
+      "label": "Portfolio",
+      "url": "https://prakashr.vercel.app/"
+    }
+  ],
+  "activity": [
+    {
+      "label": "Now playing",
+      "title": "Music",
+      "detail": "Spotify · live when available",
+      "url": "https://open.spotify.com/playlist/1BvW9iA7iUYOA4YISwjSZj",
+      "image": "",
+      "live": true
+    },
+    {
+      "label": "Reading",
+      "title": "My bookshelf",
+      "detail": "Literal · reading updates",
+      "url": "https://literal.club/prakasravichandran",
+      "image": "",
+      "live": false
+    },
+    {
+      "label": "Last watched",
+      "title": "Film journal",
+      "detail": "Trakt · live when available",
+      "url": "https://trakt.tv/users/prakashravichandran/history",
+      "image": "",
+      "live": true
+    },
+    {
+      "label": "Latest photo",
+      "title": "Instagram",
+      "detail": "@prakashravichandrann",
+      "url": "https://www.instagram.com/prakashravichandrann/",
+      "image": "",
+      "live": false
+    }
+  ],
+  "moments": [
+    {
+      "date": "2022-09-11",
+      "emoji": "♡",
+      "title": "Amma and Appa's anniversary",
+      "note": "Made masala vadai and semiya payasam.",
+      "visible": true
+    },
+    {
+      "date": "2022-11-30",
+      "emoji": "🌱",
+      "title": "The day I started my garden",
+      "note": "Five coconut saplings and a rose plant.",
+      "visible": true
+    }
+  ]
+}

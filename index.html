@@ -1,16 +1,8 @@
 ---
 layout: default
-image: '/images/102.jpg'
 ---
-
-{% include section-hero.html %}
-
-{% include section-featured-posts.html %}
-
-{% include section-blog.html %}
-
-{% include section-videos.html %}
-
-{% include section-tag.html %}
-
-{% include section-author.html %}
+<section class="hero"><div><p class="eyebrow">PERSONAL JOURNAL · TAMIL NADU</p><h1>{{ site.data.diary.title | escape }}</h1><p class="lede">{{ site.data.diary.tagline | escape }}</p><p>{{ site.data.diary.intro | escape }}</p><a class="button" href="/blog/">Open the journal ↗</a></div>{% if site.data.diary.heroImage != '' %}<figure><img fetchpriority="high" src="{{ site.data.diary.heroImage | escape }}" alt="Illustrative view of fields and coconut trees"><figcaption><a href="{{ site.data.diary.heroSource | escape }}">{{ site.data.diary.heroCredit | escape }}</a> · <a href="{{ site.data.diary.heroLicense | escape }}">License</a></figcaption></figure>{% endif %}</section>
+<section class="section"><div class="section-title"><div><p class="eyebrow">FROM THE NOTEBOOK</p><h2>Some pages I return to</h2></div><a href="/blog/">All entries ↗</a></div><div class="entries">{% assign featured = site.posts | where: 'featured', true %}{% for post in featured limit: 5 %}{% include journal-card.html %}{% endfor %}</div></section>
+{% if site.data.diary.showMilestones %}<section class="section"><div class="section-title"><div><p class="eyebrow">DATES I REMEMBER</p><h2>Life, in moments</h2></div><a href="/moments/">All dates ↗</a></div>{% include moments.html %}</section>{% endif %}
+{% if site.data.diary.showActivity %}<section class="section"><div class="section-title"><div><p class="eyebrow">LIFE LATELY</p><h2>Activity</h2></div><a href="https://prakashr.vercel.app/about">Portfolio ↗</a></div>{% include diary-activity.html %}</section>{% endif %}
+<section class="section"><div class="section-title"><div><p class="eyebrow">RECENT ENTRIES</p><h2>Latest pages</h2></div><a href="/blog/">Browse archive ↗</a></div><div class="entries">{% for post in site.posts limit: 4 %}{% include journal-card.html %}{% endfor %}</div></section>

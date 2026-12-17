@@ -1,44 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-
-{% include head.html %}
-
-<body>
-
-  {% if site.data.settings.google-analytics %}
-    {% include google-analytics.html %}
-  {% endif %}
-
-  <!-- begin global wrap -->
-  <div class="global-wrap">
-
-    {% if site.data.settings.hero.hero__image and page.url == '/' %}
-    <!-- begin hero image -->
-    <div class="hero__image">
-      <div class="hero__image__inner">
-        <img class="lazy" data-src="{{site.data.settings.hero.hero__image}}" alt="{{site.data.settings.title}}">
-      </div>
-    </div>
-    <!-- end hero image -->
-    {% endif %}
-  
-    {% include header.html %}
-  
-    <!-- begin content -->
-    <main class="content" aria-label="Content">
-      {{ content }}
-    </main>
-    <!-- end content -->
-  
-    {% include subscribe.html %}
-  
-    {% include footer.html %}
-
-  </div>
-  <!-- end global wrap -->
-
-  <script src="{{ site.baseurl }}/js/scripts.js"></script>
-  <script src="{{ site.baseurl }}/js/common.js"></script>
-</body>
-
-</html>
+<!doctype html>
+<html lang="en" data-mode="{{ site.data.diary.theme | escape }}" data-surface="{{ site.data.diary.surface | escape }}" data-font="{{ site.data.diary.font | escape }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.data.diary.title | escape }}</title><meta name="description" content="{{ site.data.diary.tagline | escape }}"><link rel="icon" href="{{ site.data.diary.logo | escape }}"><script>(function(){try{var r=document.documentElement,m=r.dataset.mode,s=localStorage.getItem('diary-theme');r.dataset.theme=m==='auto'?(s|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')):m;}catch(e){}})()</script><link rel="stylesheet" href="/diary.css"></head>
+<body style="--accent:{{ site.data.diary.accent | escape }}"{% if site.data.diary.background != '' %} class="has-background"{% endif %}>
+{% if site.data.diary.background != '' %}<img class="page-backdrop" src="{{ site.data.diary.background | escape }}" alt="" aria-hidden="true">{% endif %}
+<header class="site-header"><a class="brand" href="/"><img src="{{ site.data.diary.logo | escape }}" alt=""><span>{{ site.data.diary.title | escape }}<small>{{ site.data.diary.name | escape }}</small></span></a><nav aria-label="Main navigation">{% for item in site.data.diary.nav %}<a href="{{ item.url | escape }}">{{ item.label | escape }}</a>{% endfor %}<button id="theme" aria-label="Change theme" title="Change theme">◐</button></nav></header>
+<div class="header-memory" data-memory="header" hidden></div>
+<main class="shell">{{ content }}</main>
+<footer class="site-footer"><div><a class="brand" href="/"><img src="{{ site.data.diary.logo | escape }}" alt=""><span>{{ site.data.diary.name | escape }}</span></a><p>{{ site.data.diary.footer | escape }}</p><span class="presence" data-presence="{{ site.data.diary.presence | escape }}"><i></i><span>{{ site.data.diary.customStatus | escape }}</span></span></div><div><a href="/blog/">Journal</a><a href="/moments/">Life dates</a><a href="https://prakashr.vercel.app/">Portfolio ↗</a><a href="/admin/">Owner studio</a></div><div data-memory="footer" class="footer-memory" hidden></div></footer>
+<script id="diary-data" type="application/json">{{ site.data.diary | jsonify | replace: '<', '\u003c' }}</script><script id="diary-posts" type="application/json">[{% for post in site.posts %}{% unless forloop.first %},{% endunless %}{"title":{{ post.title | jsonify | replace: '<', '\u003c' }},"date":"{{ post.date | date: '%Y-%m-%d' }}","url":{{ post.url | jsonify }}}{% endfor %}]</script><script src="/diary.js" defer></script></body></html>
