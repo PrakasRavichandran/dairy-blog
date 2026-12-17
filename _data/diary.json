@@ -86,5 +86,43 @@
       "note": "Five coconut saplings and a rose plant.",
       "visible": true
     }
+  ],
+  "heroKicker": "Personal journal · Tamil Nadu",
+  "heroButton": "Open the journal",
+  "featuredTitle": "Some pages I return to",
+  "featuredKicker": "From the notebook",
+  "lifeTitle": "Life, in moments",
+  "lifeKicker": "Dates I remember",
+  "activityTitle": "Activity",
+  "activityKicker": "Life lately",
+  "recentTitle": "Latest pages",
+  "recentKicker": "Recent entries",
+  "journalTitle": "Journal",
+  "journalIntro": "Memories, films, music and things I am still learning.",
+  "momentsIntro": "Some dates stay with me for reasons that a calendar cannot explain.",
+  "showHero": true,
+  "showFeatured": true,
+  "showRecent": true,
+  "showPresence": true,
+  "homeOrder": [
+    "hero",
+    "featured",
+    "moments",
+    "activity",
+    "recent"
+  ],
+  "footerLinks": [
+    {
+      "label": "Journal",
+      "url": "/blog/"
+    },
+    {
+      "label": "Life dates",
+      "url": "/moments/"
+    },
+    {
+      "label": "Portfolio ↗",
+      "url": "https://prakashr.vercel.app/"
+    }
   ]
 }

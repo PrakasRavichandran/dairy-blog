@@ -12,8 +12,6 @@ plugins:
   - jekyll-paginate
   - jekyll-sitemap
 
-paginate: 7
-paginate_path: "/blog/page/:num"
 
 
 #-------------------------------
@@ -68,5 +66,5 @@ sass:
 #   math_engine: mathjax
 #   syntax_highlighter: rouge
 
-exclude: [api, admin-guide.md, README.md, Gemfile, Gemfile.lock, vercel.json]
+exclude: [api, admin-guide.md, README.md, Gemfile, Gemfile.lock, vercel.json, tests]
 timezone: Asia/Kolkata
