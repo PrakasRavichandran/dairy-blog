@@ -23,18 +23,24 @@ async function api(action,path,method="GET",data){
 async function loadProfile(){const [f,x]=await Promise.all([api("file","_data/diary.json"),api("file","_data/entry-extras.json")]);profile=JSON.parse(f.text);profileSha=f.sha;extras=JSON.parse(x.text);}
 async function loadFiles(){const x=await api("files");files=x.files;if(x.truncated)note("Repository listing is incomplete.");}
 function field(label,value,change,kind="text",options=[]){
+ if(kind==="image"){
+  const thumb=el("img",{className:"thumb",alt:label}),row=el("div",{className:"toolbar"});
+  const set=v=>{value=v;change(v);mark();paint();};
+  function paint(){
+   row.replaceChildren();
+   if(value){thumb.src=previewUrl(value);row.append(thumb);}
+   row.append(button(value?"Replace image":"Choose image",()=>pick(value,set)));
+   if(value&&!["Site logo","Footer SVG or image"].includes(label))row.append(button("Clear",()=>set("")));
+  }
+  paint();return el("div",{className:"field wide"},el("span",{text:label}),row);
+ }
  let input;
  if(kind==="select"){input=el("select",{},options.map(x=>el("option",{value:x[0],text:x[1]})));input.value=value;}
  else if(kind==="long")input=el("textarea",{value:value||"",rows:5});
  else if(kind==="check")input=el("input",{type:"checkbox",checked:!!value});
- else input=el("input",{type:kind==="image"?"text":kind,value:value??""});
+ else input=el("input",{type:kind,value:value??""});
  input.addEventListener(kind==="check"||kind==="select"?"change":"input",()=>{change(kind==="check"?input.checked:kind==="number"||kind==="range"?Number(input.value):input.value);mark();});
  const wrap=el("label",{className:"field"+(["long","image"].includes(kind)?" wide":"")+(kind==="check"?" check":"")},el("span",{text:label}),input);
- if(kind==="image"){
-  const list=files.filter(p=>p.startsWith("images/"));
-  const select=el("select",{},el("option",{value:"",text:"Choose uploaded image…"}),list.map(p=>el("option",{value:"/"+p,text:p})));
-  select.onchange=()=>{if(select.value){input.value=select.value;change(select.value);mark();}};wrap.append(select);
- }
  return wrap;
 }
 const pf=(label,k,kind="text",options=[])=>field(label,profile[k],v=>profile[k]=v,kind,options);
@@ -53,10 +59,10 @@ function appearance(){
  const sample=el("div",{className:"sample"},el("p",{className:"eyebrow",text:"PREVIEW"}),el("h2",{text:profile.title}),para(profile.tagline));
  function redraw(){sample.style.borderColor=profile.accent;sample.querySelector("h2").style.fontFamily=profile.font==="serif"||profile.font==="original"?"Georgia":profile.font==="mono"?"monospace":"system-ui";sample.style.background=profile.theme==="dark"?"#141d29":profile.theme==="light"?"#fff":"var(--paper)";sample.style.color=profile.theme==="dark"?"#e8edf4":profile.theme==="light"?"#252c32":"var(--ink)";sample.style.boxShadow=profile.surface==="flat"?"none":"0 8px 24px #0002";}
  redraw();
- const choices=fields(field("Theme",profile.theme,v=>{profile.theme=v;redraw();},"select",[["auto","Follow device (system)"],["light","Light"],["dark","Dark"]]),field("Surface",profile.surface,v=>{profile.surface=v;redraw();},"select",[["paper","Editorial paper"],["glass","Frosted glass"],["flat","Minimal"]]),field("Typography",profile.font,v=>{profile.font=v;redraw();},"select",[["original","Original Noto serif / sans"],["serif","Georgia serif"],["sans","Modern sans"],["mono","Monospace"]]),field("Accent colour",profile.accent,v=>{profile.accent=v;redraw();},"color"),pf("Optional background image","background","image"),pf("Background design","backgroundStyle","select",[["nautical","Maritime chart"],["doodle","Memory doodles"],["paper","Notebook lines"],["none","None"]]),pf("Doodle opacity (0–35%)","backgroundOpacity","number"),pf("Photo framing","cardFit","select",[["contain","Fit entire photograph (no crop)"],["cover","Fill the frame (crop)"]]));
+ const choices=fields(field("Theme",profile.theme,v=>{profile.theme=v;redraw();},"select",[["auto","Follow device (system)"],["light","Light"],["dark","Dark"]]),field("Surface",profile.surface,v=>{profile.surface=v;redraw();},"select",[["paper","Editorial paper"],["glass","Frosted glass"],["flat","Minimal"]]),field("Typography",profile.font,v=>{profile.font=v;redraw();},"select",[["original","Portfolio · Manrope / Inter"],["serif","Georgia serif"],["sans","Modern sans"],["mono","Monospace"]]),field("Accent colour",profile.accent,v=>{profile.accent=v;redraw();},"color"),pf("Optional background image","background","image"),pf("Background design","backgroundStyle","select",[["nautical","Circuit traces"],["doodle","Memory doodles"],["paper","Notebook lines"],["none","None"]]),pf("Pattern opacity (0–35%)","backgroundOpacity","number"),pf("Photo framing","cardFit","select",[["contain","Fit entire photograph (no crop)"],["cover","Fill the frame (crop)"]]));
  panel.append(card("Appearance",choices,sample));
- const art=el("img",{src:profile.footerArt,alt:"Footer artwork preview"});art.style.width="min(100%,245px)";art.style.margin="14px auto";
- panel.append(card("Footer memory animation",fields(field("Footer SVG or image",profile.footerArt,v=>{profile.footerArt=v;art.src=v;},"image"),pf("Size (100–340 px)","footerArtSize","number"),pf("Show footer artwork","showFooterArt","check"),pf("Animate heart and rings","footerAnimation","check")),art,para("The built-in memory heart reacts to hover and tap. A replacement SVG or image fits the same frame.")));
+ const art=el("img",{src:previewUrl(profile.footerArt),alt:"Footer artwork preview"});art.style.width="min(100%,245px)";art.style.margin="14px auto";
+ panel.append(card("Footer memory animation",fields(field("Footer SVG or image",profile.footerArt,v=>{profile.footerArt=v;art.src=previewUrl(v);},"image"),pf("Size (100–340 px)","footerArtSize","number"),pf("Show footer artwork","showFooterArt","check"),pf("Animate heart and rings","footerAnimation","check")),art,para("The built-in memory heart reacts to hover and tap. A replacement SVG or image fits the same frame.")));
 }
 function layout(){
  panel.append(links("nav","Header navigation"),links("footerLinks","Footer navigation"),links("socials","Social & contact links"));
@@ -108,23 +114,44 @@ function posts(){
  panel.append(card("Entries",el("div",{className:"toolbar"},select,button("＋ New entry",newPost)),para("Hidden, archived and draft entries are unpublished on the site after deployment. Git history is retained.")));
  if(!post)return;
  const preview=el("div",{className:"preview"});
- function draw(){preview.replaceChildren(el("h2",{text:post.title||"Untitled"}),para(post.description||""));if(post.image)preview.append(el("img",{src:post.image,alt:"Cover preview"}));if(post.quote)preview.append(el("blockquote",{text:"“"+post.quote+"”"}));preview.append(el("div",{text:body}));if(post.videos?.length)preview.append(para(post.videos.length+" embedded video(s)"));}
+ function draw(){preview.replaceChildren(el("h2",{text:post.title||"Untitled"}),para(post.description||""));if(post.image)preview.append(el("img",{src:previewUrl(post.image),alt:"Cover preview"}));if(post.quote)preview.append(el("blockquote",{text:"“"+post.quote+"”"}));preview.append(el("div",{text:body}));if(post.videos?.length)preview.append(para(post.videos.length+" embedded video(s)"));}
  draw();
  const textArea=el("textarea",{value:body,rows:18,placeholder:"Write your own memory. Markdown supports headings, links and images."});
  textArea.oninput=()=>{body=textArea.value;mark();draw();};
  const change=(k,v)=>{post[k]=v;draw();};
  const dateField=field("Publication date",post.date.slice(0,10),v=>{post.date=v+" 12:00:00 +0530";},"date");
  const f=fields(field("Title",post.title,v=>change("title",v)),dateField,field("Short description",post.description,v=>change("description",v),"long"),field("Tags (comma-separated)",post.tags.join(", "),v=>post.tags=v.split(",").map(s=>s.trim()).filter(Boolean)),field("Status",post.status||(post.published?"published":"hidden"),v=>{post.status=v;post.published=v==="published";},"select",[["published","Published"],["hidden","Hidden"],["archived","Archived"],["draft","Draft"]]),field("Feature on home",post.featured,v=>post.featured=v,"check"),field("Cover image",post.image,v=>change("image",v),"image"),field("Photo credit",post.image_credit||"",v=>post.image_credit=v),field("Photo source",post.image_source||"",v=>post.image_source=v),field("Photo license",post.image_license||"",v=>post.image_license=v),field("Memory quote",post.quote||"",v=>change("quote",v),"long"),field("YouTube links or IDs (one per line)",(post.videos||[]).map(x=>"https://youtu.be/"+x).join("\n"),v=>{post.videos=v.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean).map(s=>{if(/^[-_a-zA-Z0-9]{11}$/.test(s))return s;try{const u=new URL(s);if(u.hostname==="youtu.be")return u.pathname.slice(1);if(["youtube.com","www.youtube.com","www.youtube-nocookie.com","m.youtube.com"].includes(u.hostname))return u.searchParams.get("v")||u.pathname.split("/").pop();}catch{}return s;});},"long"));
- const insert=button("Insert image",()=>{const name=prompt("Image path (copy one from Media library)");if(name){const i=textArea.selectionStart;body=body.slice(0,i)+"\n\n![Photo]("+name+")\n\n"+body.slice(i);textArea.value=body;mark();draw();}});
- const editor=el("div",{className:"editor-grid"},el("div",{},textArea,el("div",{className:"toolbar"},insert)),preview);
- panel.append(card("Edit entry",f,para(postPath?"Existing entry URLs remain unchanged when you edit the publication date.":"Choose a date before creating a new entry."),editor));
+ const insert=button("Insert image",()=>pick("",name=>{
+  textArea.setRangeText("\n\n![Photo]("+name+")\n\n",textArea.selectionStart,textArea.selectionEnd,"end");
+  textArea.oninput();
+ }));
+ const inline=el("div",{className:"fields"});
+ function photos(){
+  inline.replaceChildren();
+  for(const m of body.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)){
+   const i=m.index+m[0].indexOf("](")+2;
+   inline.append(field("Inline photo",m[1],v=>{
+    if(v)textArea.setRangeText(v,i,i+m[1].length);
+    else textArea.setRangeText("",m.index,m.index+m[0].length);
+    textArea.oninput();
+   },"image"));
+  }
+ }
+ textArea.oninput=()=>{body=textArea.value;mark();draw();photos();};photos();
+ const actions=el("div",{className:"toolbar"},...["published","hidden","archived","draft"].map((x,i)=>button(["Restore to public","Hide","Archive","Move to drafts"][i],()=>{
+   post.status=x;post.published=x==="published";render();mark();note("Selected "+x+". Click Publish to save.");
+ })));
+ const editor=el("div",{className:"editor-grid"},el("div",{},textArea,el("div",{className:"toolbar"},insert),inline),preview);
+ panel.append(card("Edit entry",actions,f,para(postPath?"Existing entry URLs remain unchanged when you edit the publication date.":"Choose a date before creating a new entry."),editor));
 }
-function media(){
+const previews=new Map();
+const previewUrl=path=>previews.get(path)||path;
+function uploader(done,report){
  const upload=el("input",{type:"file",accept:"image/png,image/jpeg,image/webp,image/gif"});
  upload.onchange=async()=>{
   const f=upload.files[0];if(!f)return;
-  try{
-   note("Preparing image…");let image=f;
+  upload.disabled=true;try{
+   report("Preparing image…");let image=f;
    if(f.type!=="image/gif"&&f.size>1400000&&window.createImageBitmap){
     const bitmap=await createImageBitmap(f);const scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));
     const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
@@ -132,20 +159,37 @@ function media(){
     const compressed=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",.82));
     if(compressed&&compressed.size<f.size)image=new File([compressed],f.name.replace(/\.[^.]+$/,"")+".webp",{type:"image/webp"});
    }
-   if(image.size>2000000){note("Image exceeds 2 MB. Please resize it or use a smaller GIF.");return;}
-   note("Uploading image…");const raw=new Uint8Array(await image.arrayBuffer());let s="";
+   if(image.size>2000000){report("Image exceeds 2 MB. Please resize it or use a smaller GIF.");return;}
+   report("Uploading image…");const raw=new Uint8Array(await image.arrayBuffer());let s="";
    for(let i=0;i<raw.length;i+=8192)s+=String.fromCharCode(...raw.slice(i,i+8192));
    const name=image.name.toLowerCase().replace(/[^a-z0-9_.-]/g,"-"),path="images/uploads/"+Date.now()+"-"+name;
-   await api("file","","POST",{path,base64:btoa(s),sha:null});await loadFiles();render();note("Uploaded /"+path+" · copy its path to use it after deployment.");
-  }catch(e){note(e.message);}
+   await api("file","","POST",{path,base64:btoa(s),sha:null});previews.set("/"+path,URL.createObjectURL(image));
+   files.unshift(path);done("/"+path);
+  }catch(e){report(e.message);}finally{upload.disabled=false;upload.value="";}
  };
- panel.append(card("Upload photographs",para("Original proportions are preserved. Large supported photos are resized automatically; maximum 2 MB after compression. Click an image below to copy its path."),upload));
- const gallery=el("div",{className:"media-grid"});
- files.filter(x=>x.startsWith("images/")).forEach(x=>{
-  const b=button(x.split("/").pop(),async()=>{try{await navigator.clipboard.writeText("/"+x);note("Copied /"+x);}catch{note("/"+x);}});
-  b.prepend(el("img",{src:"/"+x,loading:"lazy",alt:""}));gallery.append(b);
- });
- panel.append(card("Media library",gallery));
+ return upload;
+}
+function gallery(current,select,query=""){
+ const grid=el("div",{className:"media-grid"});
+ for(const x of files.filter(x=>x.startsWith("images/")&&x.toLowerCase().includes(query.toLowerCase()))){
+  const path="/"+x,b=button(x.split("/").pop(),()=>select(path),path===current?"selected":"");
+  b.prepend(el("img",{src:previewUrl(path),loading:"lazy",alt:""}));grid.append(b);
+ }
+ if(!grid.children.length)grid.append(para("No matching images."));
+ return grid;
+}
+function pick(current,select){
+ const dialog=el("dialog",{className:"media-picker"}),msg=para("Choose a library image or upload a new one. Uploads save immediately to GitHub.");
+ const choose=path=>{if(dialog.open){dialog.close();select(path);}};
+ const search=el("input",{type:"search",placeholder:"Filter by filename"});
+ const results=el("div",{},gallery(current,choose));
+ search.oninput=()=>results.replaceChildren(gallery(current,choose,search.value));
+ dialog.append(el("div",{className:"toolbar"},el("h2",{text:"Choose image"}),button("Cancel",()=>dialog.close())),msg,uploader(choose,t=>msg.textContent=t),search,results);
+ dialog.onclose=()=>dialog.remove();document.querySelector(".studio").append(dialog);dialog.showModal();
+}
+function media(){
+ panel.append(card("Upload photographs",para("JPEG, PNG, WebP or GIF · 2 MB after compression. Select a thumbnail to preview it."),uploader(()=>{render();note("Uploaded. Choose this image in any editor.");},note)));
+ panel.append(card("Media library",gallery("",path=>window.open(previewUrl(path),"_blank","noopener"))));
 }
 function render(){
  panel.replaceChildren();$("heading").textContent=titles[tab];$("studio-name").textContent=profile.name;$("studio-logo").src=profile.logo;
