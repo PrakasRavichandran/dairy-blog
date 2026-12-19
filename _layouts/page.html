@@ -1,4 +1,4 @@
 ---
 layout: default
 ---
-<article class="reading"><header class="reading-header"><h1>{{ page.title | escape }}</h1></header><div class="prose">{{ content }}</div></article>
+<article class="reading"><header class="reading-header"><h1>{{ page.title | escape }}</h1></header>{% assign page_thumbnail = "" %}{% if page.url == "/about/" %}{% assign page_thumbnail = site.data.diary.aboutPageImage %}{% elsif page.url == "/contact/" %}{% assign page_thumbnail = site.data.diary.contactImage %}{% endif %}{% if page_thumbnail and page_thumbnail != "" %}<img class="page-thumbnail" src="{{ page_thumbnail | escape }}" alt="">{% endif %}<div class="prose">{{ content }}</div></article>
