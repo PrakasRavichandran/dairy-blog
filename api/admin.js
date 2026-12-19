@@ -17,7 +17,7 @@ function validateProfile(p){
   for(const k of ["title","name","tagline","intro","footer","customStatus","heroCredit","heroKicker","heroButton","featuredTitle","featuredKicker","lifeTitle","lifeKicker","activityTitle","activityKicker","recentTitle","recentKicker","journalTitle","journalIntro","momentsIntro","authorTitle","authorText","timelineLabel"]){if(typeof p[k]!=="string"||p[k].length>4000)throw Error("Invalid "+k);}
   for(const k of ["aboutBody","contactIntro"])if(p[k]!==undefined&&(typeof p[k]!=="string"||p[k].length>30000))throw Error("Invalid "+k);
   if(p.palette!==undefined&&!["blue","green","red","yellow","pink","grey","custom"].includes(p.palette))throw Error("Invalid palette");
-  for(const k of ["bodyFont","headingFont","navFont"])if(p[k]!==undefined&&!["inter","manrope","system","serif","mono"].includes(p[k]))throw Error("Invalid "+k);
+  for(const k of ["bodyFont","headingFont","navFont"])if(p[k]!==undefined&&!["inter","manrope","system","arial","verdana","trebuchet","tahoma","roboto","open-sans","lato","poppins","nunito","serif","times","palatino","source-serif","merriweather","mono"].includes(p[k]))throw Error("Invalid "+k);
   if(p.fontScale!==undefined&&(!Number.isInteger(p.fontScale)||p.fontScale<90||p.fontScale>120))throw Error("Invalid text scale");
   for(const k of ["heroPortrait","journalImage","momentsImage","aboutPageImage","contactImage"])if(p[k]!==undefined&&!url(p[k],true))throw Error("Invalid "+k);
   if(!p.title.trim()||!p.name.trim())throw Error("Site name required");
@@ -76,7 +76,7 @@ module.exports=async(req,res)=>{
     return res.status(200).json({images,available:true,truncated:!!x.truncated});
    }catch{return res.status(200).json({images:[],available:false});}
   }
-  if(req.method==="GET"&&action==="files"){const r=await github("/git/trees/main?recursive=1");if(!r.ok)throw Error();const x=await r.json();return res.status(200).json({files:x.tree.filter(f=>f.type==="blob"&&(safePath(f.path)||imagePath(f.path)||/^images\/[a-zA-Z0-9_.-]+\.svg$/.test(f.path))).map(f=>f.path),truncated:!!x.truncated});}
+  if(req.method==="GET"&&action==="files"){const r=await github("/git/trees/main?recursive=1");if(!r.ok)throw Error();const x=await r.json();return res.status(200).json({files:x.tree.filter(f=>f.type==="blob"&&!f.path.startsWith("images/card-thumbs/")&&(safePath(f.path)||imagePath(f.path)||/^images\/[a-zA-Z0-9_.-]+\.svg$/.test(f.path))).map(f=>f.path),truncated:!!x.truncated});}
   if(req.method==="GET"&&action==="file"){const path=req.query.path;if(typeof path!=="string"||!safePath(path))return res.status(400).json({error:"Invalid file."});const r=await github(endpoint(path)+"?ref=main");if(!r.ok)return res.status(r.status===404?404:502).json({error:"Entry unavailable."});const f=await r.json();if(f.encoding!=="base64")throw Error();return res.status(200).json({text:Buffer.from(f.content,"base64").toString("utf8"),sha:f.sha});}
   if(req.method==="POST"&&action==="file"){
    const {path,text,base64,sha}=typeof req.body==="string"?JSON.parse(req.body):req.body||{};if(typeof path!=="string"||sha!=null&&!/^[a-f0-9]{40}$/i.test(sha))return res.status(400).json({error:"Invalid path or revision."});

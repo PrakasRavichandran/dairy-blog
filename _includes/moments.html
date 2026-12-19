@@ -1,1 +1,15 @@
-<div class="moments">{% assign moments = site.data.diary.moments | sort: 'date' | reverse %}{% for m in moments %}{% if m.visible %}<article class="moment" data-moment-tag="{{ m.tag | default: m.title | slugify }}" id="moment-{{ m.date }}-{{ m.title | slugify }}"><div class="moment-date"><span>{{ m.emoji | escape }}</span><time datetime="{{ m.date }}">{{ m.date | date: "%d %b %Y" }}</time></div><div>{% if m.image and m.image != "" %}<img class="moment-image" src="{{ m.image | escape }}" alt="" loading="lazy">{% endif %}{% if m.tag and m.tag != "" %}<span class="tag" data-tag="{{ m.tag | slugify }}">{{ m.tag | escape }}</span>{% endif %}<h3>{{ m.title | escape }}</h3><p>{{ m.note | escape }}</p></div></article>{% endif %}{% endfor %}</div>
+<div class="moments">
+{% assign moments = site.data.diary.moments | sort: 'date' | reverse %}
+{% for m in moments %}{% if m.visible %}
+<article class="moment" data-moment-tag="{{ m.tag | default: m.title | slugify }}" id="moment-{{ m.date }}-{{ m.title | slugify }}">
+  <div class="moment-info">
+    <div class="moment-top">
+      {% if m.tag and m.tag != "" %}<span class="tag" data-tag="{{ m.tag | slugify }}">{{ m.tag | escape }}</span>{% endif %}
+      <time datetime="{{ m.date }}">{{ m.date | date: "%d %b %Y" }}</time>
+    </div>
+    <h3>{{ m.title | escape }}</h3><p>{{ m.note | escape }}</p>
+  </div>
+  <div class="moment-symbol">{% if m.image and m.image != "" %}<img src="{{ m.image | escape }}" alt="" loading="lazy">{% endif %}<span class="moment-emoji" aria-hidden="true">{{ m.emoji | escape }}</span></div>
+</article>
+{% endif %}{% endfor %}
+</div>
