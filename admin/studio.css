@@ -113,3 +113,11 @@ html[data-theme=dark] .studio{--paper:#161b22;--bg:#0d1117;--ink:#e6edf3;--sub:#
 @media(max-width:950px){.studio #workspace{grid-template-columns:205px minmax(0,1fr)}.studio aside{padding:12px}.studio .work{padding:12px}.studio .editor-grid{grid-template-columns:1fr}.studio .preview-column{position:static}}
 @media(max-width:750px){.studio{padding:6px}.studio #workspace{grid-template-columns:1fr;overflow:visible}.studio aside{position:static;max-height:none;min-height:0;border-right:0;border-bottom:1px solid var(--line);padding:12px}.studio aside nav{grid-template-columns:repeat(2,minmax(0,1fr))}.studio .work{padding:10px}.studio .work-head{position:sticky;top:0}.studio .studio-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.studio .media-picker .toolbar{flex-wrap:wrap}.studio input,.studio textarea,.studio select{font-size:16px}}
 @media(max-width:420px){.studio aside nav{grid-template-columns:repeat(2,minmax(0,1fr))}.studio aside nav button{font-size:11px;padding:5px}.studio .nav-symbol{width:23px;height:23px;font-size:14px}.studio .work-head>div:last-child{width:100%;justify-content:space-between}.studio .work-head .publish{flex:1}.studio .studio-metrics{gap:5px}.studio .studio-metrics>div{padding:8px}.studio .studio-metrics p{font-size:11px}.studio .card{padding:12px}}
+
+/* True public-site preview: shared palette, surface and font styles, isolated from Studio chrome. */
+.studio .appearance-live-frame{display:block;width:100%;height:510px;min-height:430px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-top:12px}
+.studio .preview .article-photo-frame{display:block;width:min(100%,720px);aspect-ratio:16/10;margin:16px auto;border:1px solid var(--line)}
+.studio .preview .article-photo-frame[data-orientation=portrait]{width:min(100%,360px);aspect-ratio:3/4}
+.studio .preview .article-photo-frame[data-orientation=square]{width:min(100%,460px);aspect-ratio:1}
+.studio .preview .article-photo-frame>img{position:absolute;inset:0;width:100%;height:100%;max-height:none;max-width:none;object-fit:contain;margin:0;border:0}
+@media(max-width:600px){.studio .appearance-live-frame{height:560px}}
