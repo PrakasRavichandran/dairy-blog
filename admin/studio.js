@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const panel=$("panel"),save=$("save");
 let tab="overview",profile,profileSha,extras={},files=[],post=null,postPath="",postSha=null,body="",about="",aboutSha=null,dirty=false,busy=false;
-const titles={overview:"Overview",posts:"Journal entries",identity:"Identity & text",appearance:"Appearance",layout:"Header, footer & layout",moments:"Life dates",activity:"Activity & presence",media:"Media library",about:"About page"};
+const titles={overview:"Overview",posts:"Blog Post",identity:"Profile & branding",appearance:"Appearance & fonts",layout:"Header, footer & layout",activity:"Availability",media:"Media library"};
 function el(tag,props={},...children){
  const n=document.createElement(tag);
  for(const [k,v] of Object.entries(props)){if(k==="className")n.className=v;else if(k==="text")n.textContent=v;else if(k.startsWith("on"))n.addEventListener(k.slice(2).toLowerCase(),v);else n[k]=v;}
@@ -11,7 +11,7 @@ function el(tag,props={},...children){
  return n;
 }
 const note=t=>$("status").textContent=t;
-const mark=()=>{dirty=true;note("Unpublished changes");};
+const mark=()=>{dirty=true;note("Unsaved changes · Review your preview, then select Save Changes.");};
 const card=(title,...children)=>el("section",{className:"card"},el("h2",{text:title}),...children);
 const fields=(...children)=>el("div",{className:"fields"},...children);
 const button=(text,fn,cls="")=>el("button",{type:"button",text,className:cls,onclick:fn});
@@ -29,7 +29,7 @@ function field(label,value,change,kind="text",options=[]){
   function paint(){
    row.replaceChildren();
    if(value){thumb.src=previewUrl(value);row.append(thumb);}
-   row.append(button(value?"Replace image":"Choose image",()=>pick(value,set)));
+   row.append(button(value?"Search / replace image":"Search / add thumbnail",()=>pick(value,set)));
    if(value&&!["Site logo","Footer SVG or image"].includes(label))row.append(button("Clear",()=>set("")));
   }
   paint();return el("div",{className:"field wide"},el("span",{text:label}),row);
@@ -49,7 +49,7 @@ function rowControls(arr,i){return el("div",{className:"toolbar"},button("↑",(
 function links(key,title){
  const list=profile[key],box=card(title);
  list.forEach((x,i)=>box.append(el("div",{className:"item-row"},rowControls(list,i),fields(field("Label",x.label,v=>x.label=v),field("URL",x.url,v=>x.url=v)))));
- box.append(button("Add link",()=>{list.push({label:"New link",url:"/"});mark();render();}));return box;
+ box.append(button("＋ Add link",()=>{list.push({label:"New link",url:"/"});mark();render();}));return box;
 }
 function identity(){
  panel.append(card("Brand & introduction",fields(
@@ -62,7 +62,7 @@ function appearance(){
  const choices=fields(field("Theme",profile.theme,v=>{profile.theme=v;redraw();},"select",[["auto","Follow device (system)"],["light","Light"],["dark","Dark"]]),field("Surface",profile.surface,v=>{profile.surface=v;redraw();},"select",[["paper","Editorial paper"],["glass","Frosted glass"],["flat","Minimal"]]),field("Typography",profile.font,v=>{profile.font=v;redraw();},"select",[["original","Portfolio · Manrope / Inter"],["serif","Georgia serif"],["sans","Modern sans"],["mono","Monospace"]]),field("Accent colour",profile.accent,v=>{profile.accent=v;redraw();},"color"),pf("Optional background image","background","image"),pf("Background design","backgroundStyle","select",[["nautical","Circuit traces"],["doodle","Memory doodles"],["paper","Notebook lines"],["none","None"]]),pf("Pattern opacity (0–35%)","backgroundOpacity","number"),pf("Photo framing","cardFit","select",[["contain","Fit entire photograph (no crop)"],["cover","Fill the frame (crop)"]]));
  panel.append(card("Appearance",choices,sample));
  const art=el("img",{src:previewUrl(profile.footerArt),alt:"Footer artwork preview"});art.style.width="min(100%,245px)";art.style.margin="14px auto";
- panel.append(card("Footer memory animation",fields(field("Footer SVG or image",profile.footerArt,v=>{profile.footerArt=v;art.src=previewUrl(v);},"image"),pf("Size (100–340 px)","footerArtSize","number"),pf("Show footer artwork","showFooterArt","check"),pf("Animate heart and rings","footerAnimation","check")),art,para("The built-in memory heart reacts to hover and tap. A replacement SVG or image fits the same frame.")));
+ panel.append(card("Footer memory animation",fields(field("Footer SVG or image",profile.footerArt,v=>{profile.footerArt=v;art.src=previewUrl(v);},"image"),pf("Size (100–340 px)","footerArtSize","number"),pf("Show footer artwork","showFooterArt","check"),pf("Animate heart and rings","footerAnimation","check")),art,para("The neon floral wreath responds to hover, click and keyboard focus. Motion is reduced automatically for readers who prefer reduced animation.")));
 }
 function layout(){
  panel.append(links("nav","Header navigation"),links("footerLinks","Footer navigation"),links("socials","Social & contact links"));
@@ -71,7 +71,7 @@ function layout(){
  panel.append(order);
  const list=[["Hero label","heroKicker"],["Hero button","heroButton"],["Featured label","featuredKicker"],["Featured title","featuredTitle"],["Life dates label","lifeKicker"],["Life dates title","lifeTitle"],["Activity label","activityKicker"],["Activity title","activityTitle"],["Recent label","recentKicker"],["Recent title","recentTitle"],["Journal title","journalTitle"],["Journal description","journalIntro"],["Life dates description","momentsIntro"]].map(([l,k])=>pf(l,k));
  for(const k of ["showHero","showFeatured","showMilestones","showActivity","showRecent","showMemories","showPresence","showAuthor"])list.push(pf(k.replace(/([A-Z])/g," $1"),k,"check"));
- panel.append(card("Section titles & visibility",fields(...list)));
+ panel.append(card("Section titles & visibility",fields(...list)));moments();
 }
 function moments(){
  const box=card("Important life dates",para("Choose an emoji and a date. A hidden moment is excluded from the visible timeline, but do not use this public repository for confidential information."));
@@ -84,7 +84,7 @@ function moments(){
 }
 function activity(){
  panel.append(card("Availability",fields(pf("Status","presence","select",[["portfolio","Sync with portfolio"],["online","Online"],["offline","Offline"],["custom","Custom"]]),pf("Custom status","customStatus"),pf("Show presence","showPresence","check"))));
- const box=card("Four activity cards");
+ const box=card("Portfolio activity & availability");
  profile.activity.forEach((a,i)=>{
   const f=fields(field("Label",a.label,v=>a.label=v),field("Title",a.title,v=>a.title=v),field("Subtitle",a.detail,v=>a.detail=v),field("Link",a.url,v=>a.url=v),field("Artwork",a.image,v=>a.image=v,"image"));
   f.append(field("Sync portfolio activity",a.live,v=>a.live=v,"check"));
@@ -121,7 +121,7 @@ function posts(){
  const change=(k,v)=>{post[k]=v;draw();};
  const dateField=field("Publication date",post.date.slice(0,10),v=>{post.date=v+" 12:00:00 +0530";},"date");
  const f=fields(field("Title",post.title,v=>change("title",v)),dateField,field("Short description",post.description,v=>change("description",v),"long"),field("Tags (comma-separated)",post.tags.join(", "),v=>post.tags=v.split(",").map(s=>s.trim()).filter(Boolean)),field("Status",post.status||(post.published?"published":"hidden"),v=>{post.status=v;post.published=v==="published";},"select",[["published","Published"],["hidden","Hidden"],["archived","Archived"],["draft","Draft"]]),field("Feature on home",post.featured,v=>post.featured=v,"check"),field("Cover image",post.image,v=>change("image",v),"image"),field("Photo credit",post.image_credit||"",v=>post.image_credit=v),field("Photo source",post.image_source||"",v=>post.image_source=v),field("Photo license",post.image_license||"",v=>post.image_license=v),field("Memory quote",post.quote||"",v=>change("quote",v),"long"),field("YouTube links or IDs (one per line)",(post.videos||[]).map(x=>"https://youtu.be/"+x).join("\n"),v=>{post.videos=v.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean).map(s=>{if(/^[-_a-zA-Z0-9]{11}$/.test(s))return s;try{const u=new URL(s);if(u.hostname==="youtu.be")return u.pathname.slice(1);if(["youtube.com","www.youtube.com","www.youtube-nocookie.com","m.youtube.com"].includes(u.hostname))return u.searchParams.get("v")||u.pathname.split("/").pop();}catch{}return s;});},"long"));
- const insert=button("Insert image",()=>pick("",name=>{
+ const insert=button("＋ Add image from library / portfolio",()=>pick("",name=>{
   textArea.setRangeText("\n\n![Photo]("+name+")\n\n",textArea.selectionStart,textArea.selectionEnd,"end");
   textArea.oninput();
  }));
@@ -142,7 +142,7 @@ function posts(){
    post.status=x;post.published=x==="published";render();mark();note("Selected "+x+". Click Publish to save.");
  })));
  const editor=el("div",{className:"editor-grid"},el("div",{},textArea,el("div",{className:"toolbar"},insert),inline),preview);
- panel.append(card("Edit entry",actions,f,para(postPath?"Existing entry URLs remain unchanged when you edit the publication date.":"Choose a date before creating a new entry."),editor));
+ panel.append(card("Edit blog post · preview before saving",actions,f,para(postPath?"Existing entry URLs remain unchanged when you edit the publication date.":"Choose a date before creating a new entry."),editor));
 }
 const previews=new Map();
 const previewUrl=path=>previews.get(path)||path;
@@ -181,10 +181,10 @@ function gallery(current,select,query=""){
 function pick(current,select){
  const dialog=el("dialog",{className:"media-picker"}),msg=para("Choose a library image or upload a new one. Uploads save immediately to GitHub.");
  const choose=path=>{if(dialog.open){dialog.close();select(path);}};
- const search=el("input",{type:"search",placeholder:"Filter by filename"});
+ const search=el("input",{type:"search",placeholder:"Search thumbnails by image name…",className:"media-search"});
  const results=el("div",{},gallery(current,choose));
  search.oninput=()=>results.replaceChildren(gallery(current,choose,search.value));
- dialog.append(el("div",{className:"toolbar"},el("h2",{text:"Choose image"}),button("Cancel",()=>dialog.close())),msg,uploader(choose,t=>msg.textContent=t),search,results);
+ const portfolioInput=el("input",{type:"url",placeholder:"https://prakashr.vercel.app/media/your-photo.jpg",className:"portfolio-image-url"});const externalPreview=el("img",{alt:"External image preview",className:"external-image-preview"});externalPreview.hidden=true;portfolioInput.oninput=()=>{const valid=/^https:\/\/[^\s"'<>]+$/i.test(portfolioInput.value);externalPreview.hidden=!valid;if(valid)externalPreview.src=portfolioInput.value;};const importUrl=button("Use image URL",()=>{const url=portfolioInput.value.trim();if(!/^https:\/\/[^\s"'<>]+$/i.test(url)){msg.textContent="Enter a valid HTTPS image URL.";return;}choose(url);});dialog.append(el("div",{className:"toolbar"},el("h2",{text:"Search & choose image"}),button("Cancel",()=>dialog.close())),msg,el("div",{className:"picker-upload"},el("strong",{text:"Upload a new image"}),uploader(choose,t=>msg.textContent=t)),el("label",{className:"field wide"},el("span",{text:"Search existing image thumbnails"}),search),results,el("div",{className:"portfolio-image-picker"},el("strong",{text:"Portfolio gallery or external image"}),para("Paste an HTTPS image URL from your portfolio gallery. Preview before adding it to your post."),portfolioInput,externalPreview,importUrl));
  dialog.onclose=()=>dialog.remove();document.querySelector(".studio").append(dialog);dialog.showModal();
 }
 function media(){
@@ -196,18 +196,17 @@ function render(){
  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
  save.hidden=["overview","media"].includes(tab)||tab==="posts"&&!post;
  if(tab==="overview"){
-  const shortcuts=el("div",{className:"toolbar"},button("Edit an entry",()=>navigate("posts")),button("Add life date",()=>navigate("moments")),button("Appearance",()=>navigate("appearance")));
+  const shortcuts=el("div",{className:"toolbar"},button("Edit a blog post",()=>navigate("posts")),button("Manage life dates",()=>navigate("layout")),button("Appearance & fonts",()=>navigate("appearance")),button("Profile & branding",()=>navigate("identity")));
   panel.append(card("Your journal",para(profile.title+" · "+files.filter(x=>x.startsWith("_posts/")).length+" entries · "+profile.moments.length+" life dates"),para("Publish saves to main and triggers a deployment. The public site uses the latest successful build."),shortcuts));return;
  }
- if(tab==="about")panel.append(card("About page",field("Content (Markdown)",about,v=>about=v,"long")));
- else ({posts,identity,appearance,layout,moments,activity,media}[tab])();
+ ({posts,identity,appearance,layout,activity,media}[tab])();
 }
 async function navigate(next){
  if(busy)return;
  if(dirty&&!confirm("Discard unpublished changes?"))return;
  if(dirty){if(tab==="posts"){post=null;postPath="";postSha=null;body="";}else await loadProfile();}
  dirty=false;tab=next;
- if(tab==="about"){const f=await api("file","_pages/about.md");about=f.text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/,"").trim();aboutSha=f.sha;}
+ 
  render();note("");
 }
 async function publish(){
@@ -220,11 +219,11 @@ async function publish(){
    if(!path){const slug=post.title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,90)||"entry-"+Date.now();path="_posts/"+post.date.slice(0,10)+"-"+slug+".md";}
    sha=postSha;post.status ||=post.published?"published":"hidden";post.published=post.status==="published";
    text="---\n"+Object.entries(post).map(([k,v])=>k+": "+JSON.stringify(v)).join("\n")+"\n---\n\n"+body.trim()+"\n";
-  }else if(tab==="about"){path="_pages/about.md";sha=aboutSha;text="---\nlayout: page\ntitle: About\npermalink: /about/\n---\n\n"+about+"\n";}
+  }
   else{path="_data/diary.json";sha=profileSha;text=JSON.stringify(profile,null,2)+"\n";}
-  note("Publishing…");const r=await api("file","","POST",{path,text,sha});
-  if(tab==="posts"){postPath=path;postSha=r.sha;}else if(tab==="about")aboutSha=r.sha;else profileSha=r.sha;
-  dirty=false;await loadFiles();render();note("Published to main · "+(r.commit||"").slice(0,7)+" · website updates after deployment.");
+  note("Saving changes to GitHub…");const r=await api("file","","POST",{path,text,sha});
+  if(tab==="posts"){postPath=path;postSha=r.sha;}else profileSha=r.sha;
+  dirty=false;await loadFiles();render();note("Changes saved · "+(r.commit||"").slice(0,7)+" · Your website updates after deployment.");
  }catch(e){note(e.message);}finally{busy=false;save.disabled=false;}
 }
 $("nav").onclick=e=>{const b=e.target.closest("[data-tab]");if(b)navigate(b.dataset.tab).catch(e=>note(e.message));};
