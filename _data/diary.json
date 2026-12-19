@@ -81,17 +81,19 @@
       "emoji": "♡",
       "title": "Amma and Appa's anniversary",
       "note": "Made masala vadai and semiya payasam.",
-      "visible": true
+      "visible": true,
+      "tag": "family"
     },
     {
       "date": "2022-11-30",
       "emoji": "🌱",
       "title": "The day I started my garden",
       "note": "Five coconut saplings and a rose plant.",
-      "visible": true
+      "visible": true,
+      "tag": "gardening"
     }
   ],
-  "heroKicker": "A personal journal · Stories and memories",
+  "heroKicker": "I write to remember what life feels like.",
   "heroButton": "Visit my portfolio",
   "featuredTitle": "Featured stories",
   "featuredKicker": "",
@@ -132,10 +134,10 @@
   ],
   "backgroundStyle": "nautical",
   "backgroundOpacity": 12,
-  "footerArt": "/images/memory-heart.svg",
-  "footerArtSize": 330,
-  "footerAnimation": false,
-  "showFooterArt": false,
+  "footerArt": "/images/diary-hud-core.svg",
+  "footerArtSize": 300,
+  "footerAnimation": true,
+  "showFooterArt": true,
   "cardFit": "contain",
   "showAuthor": true,
   "authorTitle": "A little about me",
@@ -164,5 +166,17 @@
       "url": "https://prakashr.vercel.app/"
     }
   ],
-  "showWhatsApp": true
+  "showWhatsApp": true,
+  "heroPortrait": "/images/portfolio-portrait.webp",
+  "palette": "blue",
+  "bodyFont": "inter",
+  "headingFont": "manrope",
+  "navFont": "manrope",
+  "fontScale": 100,
+  "contactIntro": "Find me here, whether it is about a memory, music or a conversation.",
+  "journalImage": "",
+  "momentsImage": "",
+  "aboutPageImage": "",
+  "contactImage": "",
+  "aboutBody": "I'm Prakash Ravichandran. I studied electrical and electronics engineering and work with electrical systems, instrumentation and automation.\n\nThis journal is the other side of my [portfolio](https://prakashr.vercel.app/). I like Tamil music, films, photography, gardening and the small things that remind me of home.\n\nThese pages began as notes about my life in 2023. I have revisited the writing to make it simpler, while keeping the dates and details I recorded at the time.\n\nSome memories are here. Others belong only to the people who lived them.\n"
 }

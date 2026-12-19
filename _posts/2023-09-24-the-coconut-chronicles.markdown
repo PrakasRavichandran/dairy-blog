@@ -1,7 +1,7 @@
 ---
 layout: "post"
 title: "Eight coconuts"
-description: "A recipe that followed me from Trichy to Chennai."
+description: "A recipe that followed me from home to the city."
 date: "2023-09-24 12:00:00 +0530"
 author: "prakash"
 image: "/images/44.jpg"
@@ -18,4 +18,5 @@ When I moved to Chennai, I tried making it alone in my room. During Ganesh Chatu
 
 ![A taste of home](/images/48.jpg)
 
-The distance from Trichy felt a little smaller that day. I think what I missed wasn't just the sweet; it was having someone beside me while making it.
+The distance from home felt a little smaller that day. I think what I missed wasn't just the sweet; it was having someone beside me while making it.
+

@@ -17,6 +17,7 @@ I first saw Harry Potter on television in 2008. Hermione Granger immediately bec
 
 I liked that she was clever, loyal and not afraid to disagree with the people she cared about. As a child, I mostly thought she was cute. Watching the films again years later, I noticed different things.
 
-The actors grew up on screen while I was growing up in my own little world in Tamil Nadu.
+The actors grew up on screen while I was growing up in my own little world.
 
 I still smile when I see Hermione in those early films. Some childhood favourites stay exactly where you left them.
+

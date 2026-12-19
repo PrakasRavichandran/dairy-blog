@@ -15,14 +15,19 @@ function url(v,empty=false){return typeof v==="string"&&v.length<1500&&((empty&&
 function date(v){return typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;}
 function validateProfile(p){
   for(const k of ["title","name","tagline","intro","footer","customStatus","heroCredit","heroKicker","heroButton","featuredTitle","featuredKicker","lifeTitle","lifeKicker","activityTitle","activityKicker","recentTitle","recentKicker","journalTitle","journalIntro","momentsIntro","authorTitle","authorText","timelineLabel"]){if(typeof p[k]!=="string"||p[k].length>4000)throw Error("Invalid "+k);}
+  for(const k of ["aboutBody","contactIntro"])if(p[k]!==undefined&&(typeof p[k]!=="string"||p[k].length>30000))throw Error("Invalid "+k);
+  if(p.palette!==undefined&&!["blue","green","red","yellow","pink","grey","custom"].includes(p.palette))throw Error("Invalid palette");
+  for(const k of ["bodyFont","headingFont","navFont"])if(p[k]!==undefined&&!["inter","manrope","system","serif","mono"].includes(p[k]))throw Error("Invalid "+k);
+  if(p.fontScale!==undefined&&(!Number.isInteger(p.fontScale)||p.fontScale<90||p.fontScale>120))throw Error("Invalid text scale");
+  for(const k of ["heroPortrait","journalImage","momentsImage","aboutPageImage","contactImage"])if(p[k]!==undefined&&!url(p[k],true))throw Error("Invalid "+k);
   if(!p.title.trim()||!p.name.trim())throw Error("Site name required");
-  if(!["auto","dark","light"].includes(p.theme)||!["paper","glass","flat"].includes(p.surface)||!["original","serif","sans","mono"].includes(p.font)||!["portfolio","online","offline","custom"].includes(p.presence)||!/^#[0-9a-f]{6}$/i.test(p.accent))throw Error("Invalid appearance");
+  if(!["auto","dark","light"].includes(p.theme)||!["paper","glass","flat","neumorphism","frost","aurora","clay","skeuomorphism"].includes(p.surface)||!["original","serif","sans","mono"].includes(p.font)||!["portfolio","online","offline","custom"].includes(p.presence)||!/^#[0-9a-f]{6}$/i.test(p.accent))throw Error("Invalid appearance");
   for(const k of ["showActivity","showMemories","showMilestones","showHero","showFeatured","showRecent","showPresence","showAuthor","showFooterArt","footerAnimation","showWhatsApp"])if(typeof p[k]!=="boolean")throw Error("Invalid visibility");
   for(const k of ["logo","background","heroImage","heroSource","heroLicense","authorImage","footerArt"])if(!url(p[k],k!=="logo"))throw Error("Invalid image or link");
   for(const k of ["nav","footerLinks","socials"])if(!Array.isArray(p[k])||p[k].length>12||p[k].some(x=>typeof x.label!=="string"||x.label.length>100||!url(x.url)))throw Error("Invalid navigation");
   if(!Array.isArray(p.homeOrder)||p.homeOrder.length!==6||new Set(p.homeOrder).size!==6||p.homeOrder.some(x=>!["hero","featured","moments","activity","recent","author"].includes(x)))throw Error("Invalid section order");
-  if(!["nautical","doodle","paper","none"].includes(p.backgroundStyle)||!Number.isInteger(p.backgroundOpacity)||p.backgroundOpacity<0||p.backgroundOpacity>35||!["contain","cover"].includes(p.cardFit)||!Number.isInteger(p.footerArtSize)||p.footerArtSize<100||p.footerArtSize>340||p.showFooterArt&&!p.footerArt)throw Error("Invalid artwork or image settings");
-  if(!Array.isArray(p.moments)||p.moments.length>250||p.moments.some(x=>!date(x.date)||typeof x.emoji!=="string"||x.emoji.length>40||typeof x.title!=="string"||!x.title.trim()||x.title.length>180||typeof x.note!=="string"||x.note.length>1500||typeof x.visible!=="boolean"))throw Error("Invalid life date");
+  if(!["nautical","doodle","paper","none","circuit","reactor","jarvis","electric","ai","custom"].includes(p.backgroundStyle)||!Number.isInteger(p.backgroundOpacity)||p.backgroundOpacity<0||p.backgroundOpacity>45||!["contain","cover"].includes(p.cardFit)||!Number.isInteger(p.footerArtSize)||p.footerArtSize<100||p.footerArtSize>340||p.showFooterArt&&!p.footerArt)throw Error("Invalid artwork or image settings");
+  if(!Array.isArray(p.moments)||p.moments.length>250||p.moments.some(x=>!date(x.date)||typeof x.emoji!=="string"||x.emoji.length>40||typeof x.title!=="string"||!x.title.trim()||x.title.length>180||typeof x.note!=="string"||x.note.length>1500||typeof x.visible!=="boolean"||(x.tag!==undefined&&(typeof x.tag!=="string"||x.tag.length>60))||(x.image!==undefined&&!url(x.image,true))))throw Error("Invalid life date");
   if(!Array.isArray(p.activity)||p.activity.length!==4||p.activity.some(x=>typeof x.label!=="string"||x.label.length>100||typeof x.title!=="string"||x.title.length>180||typeof x.detail!=="string"||x.detail.length>500||!url(x.url)||!url(x.image,true)||typeof x.live!=="boolean"))throw Error("Invalid activity");
 }
 function validatePost(path,body){
@@ -62,6 +67,15 @@ module.exports=async(req,res)=>{
  if(req.method==="POST"&&action==="logout"){res.setHeader("Set-Cookie",setCookie(SESSION,"",0));return res.status(200).json({ok:true});}
  if(!owner(req))return res.status(401).json({error:"Owner sign-in required."});
  try{
+  if(req.method==="GET"&&action==="portfolio-media"){
+   const token=env.DIARY_PORTFOLIO_GITHUB_TOKEN||env.DIARY_GITHUB_TOKEN;
+   try{
+    const r=await fetch("https://api.github.com/repos/PrakasRavichandran/personal-portfolio/git/trees/main?recursive=1",{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},signal:AbortSignal.timeout(10000)});
+    if(!r.ok)return res.status(200).json({images:[],available:false});
+    const x=await r.json();const images=(x.tree||[]).filter(f=>f.type==="blob"&&/^public\/media\/(?:[a-zA-Z0-9_-]+\/)+[a-zA-Z0-9_.-]+\.(?:png|jpe?g|webp|gif|svg)$/i.test(f.path)).map(f=>({path:"https://prakashr.vercel.app/"+f.path.slice(7).split("/").map(encodeURIComponent).join("/"),label:f.path.slice(13)}));
+    return res.status(200).json({images,available:true,truncated:!!x.truncated});
+   }catch{return res.status(200).json({images:[],available:false});}
+  }
   if(req.method==="GET"&&action==="files"){const r=await github("/git/trees/main?recursive=1");if(!r.ok)throw Error();const x=await r.json();return res.status(200).json({files:x.tree.filter(f=>f.type==="blob"&&(safePath(f.path)||imagePath(f.path)||/^images\/[a-zA-Z0-9_.-]+\.svg$/.test(f.path))).map(f=>f.path),truncated:!!x.truncated});}
   if(req.method==="GET"&&action==="file"){const path=req.query.path;if(typeof path!=="string"||!safePath(path))return res.status(400).json({error:"Invalid file."});const r=await github(endpoint(path)+"?ref=main");if(!r.ok)return res.status(r.status===404?404:502).json({error:"Entry unavailable."});const f=await r.json();if(f.encoding!=="base64")throw Error();return res.status(200).json({text:Buffer.from(f.content,"base64").toString("utf8"),sha:f.sha});}
   if(req.method==="POST"&&action==="file"){

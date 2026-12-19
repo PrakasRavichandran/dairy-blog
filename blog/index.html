@@ -2,4 +2,4 @@
 layout: default
 title: Journal
 ---
-<section class="page-heading"><p class="eyebrow">THE ARCHIVE</p><h1>{{ site.data.diary.journalTitle | escape }}</h1><p>{{ site.data.diary.journalIntro | escape }}</p><input id="entry-search" type="search" placeholder="Find a memory…" aria-label="Search journal"></section><div class="entries archive">{% for post in site.posts %}{% include journal-card.html %}{% endfor %}</div>
+<section class="page-heading"><p class="eyebrow">THE ARCHIVE</p><h1>{{ site.data.diary.journalTitle | escape }}</h1><p>{{ site.data.diary.journalIntro | escape }}</p><input id="entry-search" type="search" placeholder="Find a memory…" aria-label="Search journal">{% if site.data.diary.journalImage and site.data.diary.journalImage != "" %}<img class="page-thumbnail" src="{{ site.data.diary.journalImage | escape }}" alt="">{% endif %}</section><div class="entries archive">{% for post in site.posts %}{% include journal-card.html %}{% endfor %}</div>

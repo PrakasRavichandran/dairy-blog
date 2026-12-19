@@ -1,0 +1,58 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const root = path.join(__dirname, '..');
+const read = p => fs.readFileSync(path.join(root, p), 'utf8');
+const profile = JSON.parse(read('_data/diary.json'));
+const adminSource = read('api/admin.js');
+const vm = require('node:vm');
+const ctx = {require, Buffer, process, URL, AbortSignal, console, module:{exports:{}}};
+vm.createContext(ctx);
+vm.runInContext(adminSource+'\nmodule.exports.validateProfile=validateProfile;module.exports.validatePost=validatePost;',ctx);
+const {validateProfile,validatePost} = ctx.module.exports;
+assert.doesNotThrow(()=>validateProfile(profile));
+for(const palette of ['blue','green','red','yellow','pink','grey','custom'])assert.doesNotThrow(()=>validateProfile({...profile,palette}));
+for(const surface of ['glass','neumorphism','frost','aurora','clay','skeuomorphism','paper','flat'])assert.doesNotThrow(()=>validateProfile({...profile,surface}));
+assert.throws(()=>validateProfile({...profile,heroPortrait:'javascript:alert(1)'}));
+assert.throws(()=>validateProfile({...profile,backgroundOpacity:46}));
+assert.throws(()=>validateProfile({...profile,moments:[{...profile.moments[0],image:'javascript:alert(1)'}]}));
+for(const p of fs.readdirSync(path.join(root,'_posts')))assert.doesNotThrow(()=>validatePost(p,read('_posts/'+p)));
+const admin = read('admin/index.html');
+assert.deepEqual([...admin.matchAll(/data-tab="([^"]+)"/g)].map(x=>x[1]),['overview','appearance','layout','identity','posts','moments','about','contact','media','activity']);
+assert.equal(profile.heroPortrait,'/images/portfolio-portrait.webp');
+assert.equal(profile.showFooterArt,true);assert.equal(profile.footerAnimation,true);
+for(const layer of ['outer','middle','core'])assert.ok(read('images/diary-hud-'+layer+'.svg').includes('viewBox="0 0 480 480"'));
+assert.match(read('images/diary-hud-core.svg'),/M172 198H308L240 315Z/);
+assert.match(read('_includes/site-search-index.html'),/if m.visible/);
+assert.match(read('_layouts/default.html'),/site-search-index.html/);
+assert.ok(!read('_includes/journal-card.html').includes('entry-bg'));
+assert.match(read('diary.css'),/position:sticky;top:0;z-index:50/);
+assert.match(read('diary.css'),/@media\(prefers-reduced-motion:reduce\)/);
+assert.match(read('admin/studio.js'),/await flushStaged\(text\)/);
+assert.match(read('admin/studio.js'),/marked.parse/);
+assert.match(read('admin/studio.js'),/function pagePreview/);
+// Exercise the production handler with a synthetic signed owner session and mocked GitHub.
+// No real credentials, network calls, or production state changes.
+process.env.DIARY_GITHUB_CLIENT_ID='test-client';
+process.env.DIARY_GITHUB_CLIENT_SECRET='test-only';
+process.env.DIARY_SESSION_SECRET='test-only-secret-32-characters-long';
+process.env.DIARY_GITHUB_TOKEN='test-only';
+const handler = require(path.join(root,'api/admin.js'));
+const payload=Buffer.from(JSON.stringify({kind:'session',id:'85834102',exp:Date.now()+60000})).toString('base64url');
+const tag=crypto.createHmac('sha256',process.env.DIARY_SESSION_SECRET).update('diary:'+payload).digest('base64url');
+const cookie='__Host-diary-session='+payload+'.'+tag;
+const writes=[];
+global.fetch=async(url,opts)=>{if(url.includes('personal-portfolio/git/trees'))return {ok:true,json:async()=>({tree:[{type:'blob',path:'public/media/gallery/portrait.jpg'},{type:'blob',path:'private/secret.jpg'},{type:'blob',path:'public/media/gallery/note.txt'}]})};if(opts?.method==='PUT'){writes.push({url,body:JSON.parse(opts.body)});return {ok:true,json:async()=>({content:{sha:'b'.repeat(40)},commit:{sha:'c'.repeat(40)}})};}throw Error('Unexpected network request '+url);};
+async function request(action,method='GET',body,headers={}){const result={};const res={setHeader(){},status(code){result.status=code;return this},json(data){result.data=data;return this},end(){return this}};await handler({query:{action},method,body,headers},res);return result;}
+(async()=>{
+ assert.equal((await request('portfolio-media')).status,401);
+ const gallery=await request('portfolio-media','GET',undefined,{cookie});
+ assert.equal(gallery.status,200);assert.deepEqual(gallery.data.images.map(x=>x.path),['https://prakashr.vercel.app/media/gallery/portrait.jpg']);
+ assert.equal((await request('file','POST',{path:'_data/diary.json',text:JSON.stringify(profile),sha:'a'.repeat(40)},{cookie,origin:'https://evil.example'})).status,403);
+ assert.equal((await request('file','POST',{path:'_data/diary.json',text:JSON.stringify(profile),sha:'a'.repeat(40)},{cookie,origin:'https://prakashstories.vercel.app'})).status,200);
+ assert.equal(writes.length,1);assert.equal(writes[0].body.branch,'main');assert.equal(writes[0].body.sha,'a'.repeat(40));
+ assert.equal((await request('file','POST',{path:'_data/diary.json',text:JSON.stringify({...profile,palette:'invalid'}),sha:'a'.repeat(40)},{cookie,origin:'https://prakashstories.vercel.app'})).status,400);
+ assert.equal(writes.length,1);
+ console.log('PASS: profile, palette and schema, post metadata, exact admin order, privacy gates, search, SVG, staged-save wiring and authenticated mock save.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

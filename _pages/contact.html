@@ -3,4 +3,4 @@ layout: page
 title: Contact
 permalink: /contact/
 ---
-<p>Find me here, whether it is about a memory, music or a conversation.</p>{% include diary-social.html %}
+<p>{{ site.data.diary.contactIntro | default: "Find me here, whether it is about a memory, music or a conversation." | escape }}</p>{% include diary-social.html %}
