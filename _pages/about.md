@@ -4,7 +4,7 @@ title: About
 permalink: /about/
 ---
 
-I'm Prakash Ravichandran, from a village in Tiruchirappalli district, Tamil Nadu. I studied electrical and electronics engineering and work with electrical systems, instrumentation and automation.
+I'm Prakash Ravichandran. I studied electrical and electronics engineering and work with electrical systems, instrumentation and automation.
 
 This journal is the other side of my [portfolio](https://prakashr.vercel.app/). I like Tamil music, films, photography, gardening and the small things that remind me of home.
 

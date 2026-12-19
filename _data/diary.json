@@ -1,12 +1,12 @@
 {
   "title": "Dead Man Tells No Tale",
   "name": "Prakash Ravichandran",
-  "tagline": "A village boy from Tiruchirappalli, still collecting ordinary moments.",
-  "intro": "I grew up in a village in Tamil Nadu. I work with circuits and machines, but my mind often wanders to music, cinema, home and the people I miss. These are the things I want to remember.",
+  "tagline": "A collection of ordinary moments, remembered with care.",
+  "intro": "Stories of music, cinema, family, work, gardens and the small details that stay with us. A journal for everything worth remembering.",
   "logo": "/images/diary-mark.svg",
   "theme": "auto",
-  "accent": "#2563eb",
-  "surface": "paper",
+  "accent": "#6958d9",
+  "surface": "glass",
   "background": "",
   "font": "original",
   "footer": "Not everything needs to become a story. Some things are simply worth remembering.",
@@ -91,8 +91,8 @@
       "visible": true
     }
   ],
-  "heroKicker": "A personal diary · Tamil Nadu",
-  "heroButton": "Open the journal",
+  "heroKicker": "A personal journal · Stories and memories",
+  "heroButton": "Visit my portfolio",
   "featuredTitle": "Featured stories",
   "featuredKicker": "",
   "lifeTitle": "Life, in moments",
@@ -140,12 +140,16 @@
   "showAuthor": true,
   "authorTitle": "A little about me",
   "authorImage": "/images/hero.jpg",
-  "authorText": "I am Prakash, a village boy from Tiruchirappalli. This is where I keep the little things that stayed with me — home, people, songs, films and memories.",
+  "authorText": "I collect the little things that stay with me — people, songs, films, photographs, ideas and memories.",
   "timelineLabel": "See Prakash’s timeline",
   "socials": [
     {
       "label": "GitHub",
       "url": "https://github.com/PrakasRavichandran"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/prakashravichandran10/"
     },
     {
       "label": "Instagram",
