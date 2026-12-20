@@ -130,3 +130,4 @@ html[data-theme=dark] .studio{--paper:#161b22;--bg:#0d1117;--ink:#e6edf3;--sub:#
 .studio .footer-live-art :is(svg,img){max-width:100%;max-height:100%}
 .studio .preview[data-fit=cover] .article-photo-frame::before{display:none}
 .studio .preview[data-fit=cover] .article-photo-frame>img{object-fit:cover}
+.studio .footer-live-stage .footer-live-art:is(:hover,:active,:focus-visible){background:transparent;border:0;box-shadow:none}
