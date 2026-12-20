@@ -132,7 +132,7 @@
       "url": "https://prakashr.vercel.app/"
     }
   ],
-  "backgroundStyle": "jarvis",
+  "backgroundStyle": "paper",
   "backgroundOpacity": 12,
   "footerArt": "/images/diary-hud-core.svg",
   "footerArtSize": 300,
