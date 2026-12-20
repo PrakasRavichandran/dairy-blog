@@ -132,13 +132,13 @@
       "url": "https://prakashr.vercel.app/"
     }
   ],
-  "backgroundStyle": "nautical",
+  "backgroundStyle": "jarvis",
   "backgroundOpacity": 12,
   "footerArt": "/images/diary-hud-core.svg",
   "footerArtSize": 300,
   "footerAnimation": true,
   "showFooterArt": true,
-  "cardFit": "contain",
+  "cardFit": "cover",
   "showAuthor": true,
   "authorTitle": "A little about me",
   "authorImage": "/images/hero.jpg",
