@@ -14,7 +14,7 @@ for(const art of ['/images/diary-hud-core.svg','motion:hex','motion:turbine','mo
 assert.throws(()=>ctx.module.exports.validateProfile({...p,footerArt:'/images/music.jpg'}));
 assert.ok(p.nav.some(x=>x.label==='Dashboard'&&x.url==='/admin/'));assert.ok(!p.nav.some(x=>x.url==='/contact/'));
 assert.ok(!p.activity[0].image);assert.deepEqual(p.socials.slice(0,5).map(x=>x.label),['GitHub','LinkedIn','X','Instagram','Email']);
-assert.match(layout,/id="contact"/);assert.match(layout,/footer-motion\.js\?v=10/);assert.match(studio,/window\.DiaryMotion\.render/);
+assert.match(layout,/id="contact"/);assert.match(layout,/footer-motion\.js\?v=11/);assert.match(studio,/window\.DiaryMotion\.render/);
 assert.ok(!read('index.html').includes('↗'));assert.ok(!read('_includes/diary-activity.html').includes('↗'));
 assert.equal(JSON.parse(read('vercel.json')).redirects[0].destination,'/#contact');
 console.log('PASS: fit, 15 static background choices, 6 motion variants, Dashboard/contact, portfolio activity, social ordering and schema.');

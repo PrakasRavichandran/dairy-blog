@@ -341,9 +341,11 @@ html[data-palette] .site-header nav a[data-nav=dashboard]{color:var(--accent);ba
 html[data-palette] .site-header nav a[data-nav=dashboard]:is(:hover,:focus-visible){background:var(--accent);color:var(--on-brand)!important;border-color:var(--accent)}
 #contact{scroll-margin-top:84px}
 /* Same neutral resting icons, 44px hit targets and brand-specific interaction as portfolio. */
+html{--social-rest:rgb(12 18 30 / 85%)}
+html[data-theme=dark]{--social-rest:rgb(251 252 254 / 85%)}
 html[data-palette] .social-links{gap:6px;align-items:center}
 html[data-palette] .social-links a,
-html[data-palette] .hero-actions .social-links a{width:44px;height:44px;min-width:44px;padding:11px;border-radius:6px;color:var(--sub);background:transparent;transform:none;transition:background-color .18s,color .18s,scale .12s}
+html[data-palette] .hero-actions .social-links a{width:44px;height:44px;min-width:44px;padding:11px;border-radius:6px;color:var(--social-rest);background:transparent;transform:none;transition:background-color .18s,color .18s,scale .12s}
 html[data-palette] .social-links a svg{width:22px;height:22px}
 html[data-palette] .social-links a:is(:hover,:focus-visible){color:var(--social-hover,var(--accent));background:var(--social-hover-bg,color-mix(in srgb,var(--accent) 13%,transparent));transform:none}
 html[data-palette] .social-links a:active{scale:.93;transform:none}

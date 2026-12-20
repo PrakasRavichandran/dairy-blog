@@ -9,8 +9,8 @@ const colors=[...css.matchAll(/--tag-light-color:(#[\da-f]+);--tag-dark-color:(#
 assert.equal(colors.length,11);assert.equal(new Set(colors.map(x=>x[1])).size,11);assert.equal(new Set(colors.map(x=>x[2])).size,11);
 assert.match(read('_includes/moments.html'),/moment-top[\s\S]+data-tag[\s\S]+moment-symbol/);
 assert.match(read('_includes/diary-social.html'),/<\/svg><\/a>/);
-assert.match(read('_layouts/default.html'),/diary-design\.css\?v=10/);
-assert.match(studio,/diary-design\.css\?v=10/);
+assert.match(read('_layouts/default.html'),/diary-design\.css\?v=11/);
+assert.match(studio,/diary-design\.css\?v=11/);
 assert.match(studio,/preview\.srcdoc/);
 const thumbs=JSON.parse(read('_data/diary-thumbnails.json'));for(const [source,target] of Object.entries(thumbs)){assert.ok(source.endsWith('.jpg'));assert.ok(fs.statSync(path.join(__dirname,'..',target.slice(1))).size<150000);}
 assert.match(read('_includes/journal-card.html'),/diary-thumbnails\[cover\]/);

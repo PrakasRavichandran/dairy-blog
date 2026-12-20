@@ -23,10 +23,13 @@ const setPresence=(mode,message)=>document.querySelectorAll("[data-presence]").f
 const fetchActivity=async kind=>{const r=await fetch("/api/activity?kind="+kind,{cache:"no-store"});if(!r.ok)throw Error("Activity unavailable");return r.json();};
 const safeUrl=u=>typeof u==="string"&&/^https:\/\//.test(u);
 function artwork(card,url){
- const frame=card.querySelector(".activity-art"),fallback=()=>{frame.replaceChildren(Object.assign(document.createElement("span"),{textContent:["♫","▤","▷","◎"][Number(card.dataset.index)]||"♫"}));card.querySelector(".activity-blur")?.remove();};
- if(!safeUrl(url)){fallback();return;}
- if(frame.querySelector("img")?.src===url)return;
- const img=document.createElement("img");img.alt="";img.src=url;img.onerror=()=>{if(frame.contains(img))fallback();};frame.replaceChildren(img);
+ const frame=card.querySelector(".activity-art"),music=card.dataset.index==="0",placeholder="/images/spotify-fallback.png";
+ const fallback=()=>{frame.replaceChildren(Object.assign(document.createElement("span"),{textContent:["♫","▤","▷","◎"][Number(card.dataset.index)]||"♫"}));card.querySelector(".activity-blur")?.remove();};
+ const source=safeUrl(url)?url:music?placeholder:"";
+ if(!source){fallback();return;}
+ if(frame.querySelector("img")?.getAttribute("src")===source)return;
+ const img=document.createElement("img");img.alt="";img.src=source;
+ img.onerror=()=>{if(!frame.contains(img))return;if(music&&source!==placeholder)artwork(card,"");else fallback();};frame.replaceChildren(img);
  card.querySelector(".activity-blur")?.remove();const blur=img.cloneNode();blur.className="activity-blur";blur.setAttribute("aria-hidden","true");blur.onerror=()=>blur.remove();card.prepend(blur);
 }
 function update(i,data){const card=document.querySelector('[data-index="'+i+'"]');if(!card||!settings.activity[i]?.live||!data)return;const title=card.querySelector("strong"),detail=card.querySelector("p"),label=card.querySelector("small");title.textContent=data.title||title.textContent;title.title=title.textContent;detail.textContent=data.detail||detail.textContent;detail.title=detail.textContent;if(data.label)label.textContent=data.label;if(safeUrl(data.url))card.href=data.url;card.dataset.playing=String(!!data.playing);artwork(card,(data.image||"").replace(/^http:\/\/books\.google\.com\//,"https://books.google.com/"));}
