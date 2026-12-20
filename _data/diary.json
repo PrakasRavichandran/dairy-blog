@@ -37,8 +37,8 @@
       "url": "/about/"
     },
     {
-      "label": "Contact",
-      "url": "/contact/"
+      "label": "Dashboard",
+      "url": "/admin/"
     }
   ],
   "activity": [
@@ -47,7 +47,7 @@
       "title": "Spotify",
       "detail": "Music I listen to",
       "url": "https://open.spotify.com/playlist/1BvW9iA7iUYOA4YISwjSZj",
-      "image": "/images/music.jpg",
+      "image": "",
       "live": true
     },
     {
@@ -128,7 +128,7 @@
       "url": "/moments/"
     },
     {
-      "label": "Portfolio ↗",
+      "label": "Portfolio",
       "url": "https://prakashr.vercel.app/"
     }
   ],
@@ -154,8 +154,16 @@
       "url": "https://www.linkedin.com/in/prakashravichandran10/"
     },
     {
+      "label": "X",
+      "url": "https://twitter.com/@Prakash_r10"
+    },
+    {
       "label": "Instagram",
       "url": "https://www.instagram.com/prakashravichandrann/"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:prakashravichandran253@gmail.com?subject=Hi%20Prakash!"
     },
     {
       "label": "WhatsApp",
