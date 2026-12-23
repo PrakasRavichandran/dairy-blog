@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="Animated concentric JARVIS holographic interface">
+<defs>
+<radialGradient id="bg"><stop offset="0" stop-color="#061c29" stop-opacity=".99"/><stop offset=".58" stop-color="#081420" stop-opacity=".98"/><stop offset=".86" stop-color="#080e17" stop-opacity=".96"/><stop offset="1" stop-color="#080e17" stop-opacity="0"/></radialGradient>
+<radialGradient id="core"><stop stop-color="#1c8691"/><stop offset=".73" stop-color="#055763"/><stop offset="1" stop-color="#22b9bf"/></radialGradient>
+<radialGradient id="inner"><stop stop-color="#0b2938"/><stop offset=".64" stop-color="#101923"/><stop offset="1" stop-color="#0f3d53"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4faff"/><stop offset=".28" stop-color="#a3b9cb"/><stop offset=".54" stop-color="#324d65"/><stop offset=".8" stop-color="#d3efff"/><stop offset="1" stop-color="#57768e"/></linearGradient>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="wideglow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="5"/></filter>
+<pattern id="grid" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0H5V5" fill="none" stroke="#7ac9f0" stroke-width=".25" opacity=".16"/></pattern>
+<clipPath id="disc"><circle cx="240" cy="240" r="219"/></clipPath>
+<style>
+@media(prefers-color-scheme:light){[stroke="#e1edf1"],[stroke="#e4f6ff"],[stroke="#cedde5"],[stroke="#c2d4e1"],[stroke="#b3c6d3"],[stroke="#c1d4e4"],[stroke="#d7e5ed"]{stroke:#31566f}[fill="#d1e4ee"],[fill="#c1e4f4"]{fill:#31566f}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes reverse{to{transform:rotate(-360deg)}}@keyframes breathe{0%,100%{opacity:.65}50%{opacity:1}}@keyframes scan{0%,100%{opacity:.25}45%,65%{opacity:1}}@keyframes flicker{0%,100%{opacity:.72}50%{opacity:.99}}
+.outer,.outer2,.data,.drive,.inner,.micro,.scanner,.sweep{transform-origin:240px 240px;transform-box:view-box}
+.outer{animation:spin 100s linear infinite}.outer2{animation:reverse 67s linear infinite}.data{animation:spin 43s linear infinite}.drive{animation:reverse 23s linear infinite}.inner{animation:spin 32s linear infinite}.micro{animation:reverse 15s linear infinite}.scanner{animation:spin 12s linear infinite}.sweep{animation:reverse 19s linear infinite}.pulse{animation:breathe 3.2s ease-in-out infinite}.signal{animation:scan 2.4s ease-in-out infinite}.coretext{animation:flicker 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</defs><g class="pulse" filter="url(#glow)"><circle cx="240" cy="240" r="60" fill="none" stroke="#28d9df" stroke-width="2.3" opacity="0.88" /><circle cx="240" cy="240" r="57" fill="none" stroke="#1b9ea9" stroke-width="1" opacity="0.95" /></g>
+<circle cx="240" cy="240" r="53" fill="url(#core)" stroke="#59e1df" stroke-width="1.5"/>
+<circle cx="240" cy="240" r="49" fill="none" stroke="#92e5e5" stroke-width="0.5" opacity="0.55" /><circle cx="240" cy="240" r="44" fill="none" stroke="#7fe3e1" stroke-width="0.5" opacity="0.35" />
+
+<g class="signal" fill="#b9faff"><circle cx="234" cy="268" r="1" opacity="0.5"/><circle cx="240" cy="268" r="1" opacity="0.7"/><circle cx="246" cy="268" r="1" opacity="0.9"/></g>
+
+</svg>

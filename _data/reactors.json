@@ -1,0 +1,30 @@
+[
+  {
+    "art": "/images/diary-hud-round-core.svg",
+    "label": "Circular \u00b7 classic core",
+    "kind": "round",
+    "logo": "/images/reactor-logo-round.svg",
+    "favicon": "/images/reactor-favicon-round.svg"
+  },
+  {
+    "art": "/images/diary-hud-core.svg",
+    "label": "Circular \u00b7 original website logo",
+    "kind": "original",
+    "logo": "/images/diary-mark.svg",
+    "favicon": "/images/reactor-favicon-original.svg"
+  },
+  {
+    "art": "/images/reactor-triangle-shell.svg",
+    "label": "Triangular \u00b7 energy reactor",
+    "kind": "triangle",
+    "logo": "/images/reactor-logo-triangle.svg",
+    "favicon": "/images/reactor-favicon-triangle.svg"
+  },
+  {
+    "art": "/images/reactor-neural-shell.svg",
+    "label": "Neural \u00b7 angular energy reactor",
+    "kind": "neural",
+    "logo": "/images/reactor-logo-neural.svg",
+    "favicon": "/images/reactor-favicon-neural.svg"
+  }
+]
