@@ -134,7 +134,7 @@
   ],
   "backgroundStyle": "paper",
   "backgroundOpacity": 12,
-  "footerArt": "/images/diary-hud-core.svg",
+  "footerArt": "/images/reactor-triangle-shell.svg",
   "footerArtSize": 300,
   "footerAnimation": true,
   "showFooterArt": true,

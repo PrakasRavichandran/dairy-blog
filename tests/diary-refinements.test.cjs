@@ -8,13 +8,13 @@ for(const pattern of ['none','custom','circuit','nautical','reactor','electric',
  assert.doesNotThrow(()=>ctx.module.exports.validateProfile({...p,backgroundStyle:pattern}));assert.ok(style.includes('data-pattern='+pattern));
 }
 assert.throws(()=>ctx.module.exports.validateProfile({...p,backgroundStyle:'jarvis'}));
-for(const art of ['/images/diary-hud-core.svg','motion:hex','motion:turbine','motion:diamond','motion:coil','motion:orbit']){
+for(const art of ['/images/diary-hud-round-core.svg','/images/diary-hud-core.svg','/images/reactor-triangle-shell.svg']){
  assert.doesNotThrow(()=>ctx.module.exports.validateProfile({...p,footerArt:art}));assert.ok(motion.includes(art));
 }
 assert.throws(()=>ctx.module.exports.validateProfile({...p,footerArt:'/images/music.jpg'}));
 assert.ok(p.nav.some(x=>x.label==='Dashboard'&&x.url==='/admin/'));assert.ok(!p.nav.some(x=>x.url==='/contact/'));
 assert.ok(!p.activity[0].image);assert.deepEqual(p.socials.slice(0,5).map(x=>x.label),['GitHub','LinkedIn','X','Instagram','Email']);
-assert.match(layout,/id="contact"/);assert.match(layout,/footer-motion\.js\?v=11/);assert.match(studio,/window\.DiaryMotion\.render/);
+assert.match(layout,/id="contact"/);assert.match(layout,/footer-motion\.js\?v=12/);assert.match(studio,/window\.DiaryMotion\.render/);
 assert.ok(!read('index.html').includes('↗'));assert.ok(!read('_includes/diary-activity.html').includes('↗'));
 assert.equal(JSON.parse(read('vercel.json')).redirects[0].destination,'/#contact');
-console.log('PASS: fit, 15 static background choices, 6 motion variants, Dashboard/contact, portfolio activity, social ordering and schema.');
+console.log('PASS: fit, 15 static background choices, 3 motion variants, Dashboard/contact, portfolio activity, social ordering and schema.');
