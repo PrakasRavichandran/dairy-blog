@@ -412,3 +412,44 @@ html[data-palette] .page-backdrop{position:fixed;inset:0;width:100%;height:100%;
 @media(prefers-reduced-motion:reduce){.memory-heart-stage .motion-reactor{transform:none;transition:none}}
 /* The selected size is the intended desktop bound; smaller viewports shrink naturally. */
 html[data-palette] .footer-art .memory-heart-stage{width:min(100%,var(--art-size,208px))}
+
+/* Shared precision reactor styles. Only the footer and live artwork previews use these. */
+.precision-reactor-button { position:relative; isolation:isolate; touch-action:manipulation; }
+.precision-reactor-button .precision-reactor { position:absolute; inset:0; width:100%; height:100%; display:block; transform:perspective(650px) rotateX(var(--precision-x,0deg)) rotateY(var(--precision-y,0deg)); transition:transform .22s ease,filter .25s ease; pointer-events:none; }
+.precision-reactor-button .precision-reactor img,.precision-reactor-button .precision-lights { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; user-select:none; pointer-events:none; overflow:visible; }
+.precision-reactor-button .precision-shell { z-index:1; }
+.precision-reactor-button .precision-lights { z-index:4; }
+.precision-reactor-button .precision-round-outer { z-index:1; animation:precision-spin 64s linear infinite; }
+.precision-reactor-button .precision-round-middle { z-index:2; animation:precision-spin 45s linear infinite reverse; }
+.precision-reactor-button .precision-round-core { z-index:3; animation:precision-breathe 4s ease-in-out infinite; }
+.precision-reactor-button .precision-flow { animation:precision-flow 9s linear infinite; }
+.precision-reactor-button .flow-middle { animation-duration:6.5s; animation-direction:reverse; }
+.precision-reactor-button .flow-inner { animation-duration:4.7s; }
+.precision-reactor-button .glow-trace { opacity:.32; filter:blur(3px); }
+.precision-reactor-button .precision-core-light { opacity:.14; animation:precision-core 3.6s ease-in-out infinite; }
+.precision-reactor-button .precision-pulse { opacity:0; transform-origin:240px 197px; transform-box:view-box; }
+.precision-reactor-button .precision-round .precision-pulse { transform-origin:240px 240px; }
+.precision-reactor-button[data-hover=true][data-motion=true] .precision-reactor,
+.precision-reactor-button[data-active=true][data-motion=true] .precision-reactor { filter:drop-shadow(0 0 5px #35d6ff88) drop-shadow(0 0 13px #769aff66); }
+.precision-reactor-button[data-hover=true][data-motion=true] .precision-flow { stroke-width:3.5; }
+.precision-reactor-button[data-hover=true][data-motion=true] .glow-trace { stroke-width:8; }
+.precision-reactor-button[data-hover=true][data-motion=true] .precision-core-light { animation:precision-core 1.65s ease-in-out infinite; }
+.precision-reactor-button[data-active=true][data-motion=true] .precision-core-light { animation:precision-flare 2s ease-out both; }
+.precision-reactor-button[data-active=true][data-motion=true] .precision-round-core { animation:precision-charge 2s ease-out both; }
+.precision-reactor-button[data-active=true][data-motion=true] .precision-pulse { animation:precision-wave 1.75s cubic-bezier(.15,.6,.25,1) both; }
+.precision-reactor-button[data-active=true][data-motion=true] .pulse-two { animation-delay:.28s; }
+.precision-reactor-button:is([data-motion=false],[data-offscreen=true]) .precision-reactor * { animation-play-state:paused!important; }
+.precision-reactor-button:focus-visible { outline:2px solid #69dfff; outline-offset:4px; border-radius:12px; }
+@keyframes precision-spin { to { transform:rotate(360deg); } }
+@keyframes precision-breathe { 0%,100%{transform:scale(1);filter:brightness(1)} 50%{transform:scale(1.035);filter:brightness(1.16)} }
+@keyframes precision-flow { to { stroke-dashoffset:-1000; } }
+@keyframes precision-core { 0%,100%{opacity:.09} 50%{opacity:.51} }
+@keyframes precision-flare { 0%,100%{opacity:.1} 16%{opacity:.95} 36%{opacity:.55} 62%{opacity:.7} }
+@keyframes precision-charge { 0%,100%{transform:scale(1);filter:brightness(1)} 23%{transform:scale(.96);filter:brightness(1.45)} 45%{transform:scale(1.09);filter:brightness(1.28) drop-shadow(0 0 8px #86d5ff)} }
+@keyframes precision-wave { 0%{opacity:0;transform:scale(.9)} 15%{opacity:.95} 100%{opacity:0;transform:scale(2.55)} }
+@media(prefers-reduced-motion:reduce) {
+ .precision-reactor-button .precision-reactor {transform:none!important;transition:none!important;}
+ .precision-reactor-button .precision-reactor * {animation:none!important;}
+ .precision-reactor-button[data-active=true][data-motion=true] .precision-core-light {opacity:.65;}
+ .precision-reactor-button[data-active=true][data-motion=true] .precision-round-core {filter:brightness(1.25);}
+}
