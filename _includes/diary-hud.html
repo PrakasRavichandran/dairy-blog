@@ -1,7 +1,7 @@
 <div class="diary-hud" aria-hidden="true">
   <img class="hud-outer" src="/images/diary-hud-outer.svg" alt="" loading="lazy">
   <img class="hud-middle" src="/images/diary-hud-middle.svg" alt="" loading="lazy">
-  <img class="hud-core" src="/images/diary-hud-core.svg" alt="" loading="lazy">
+  <img class="hud-core" src="{% if reactor_brand.kind == 'round' %}/images/diary-hud-round-core-blank.svg{% else %}/images/diary-hud-core-blank.svg{% endif %}" alt="" loading="lazy">
   <svg class="hud-response" viewBox="0 0 480 480" fill="none">
     <circle class="hud-wave hud-wave-first" cx="240" cy="240" r="79" stroke="#b79bff" stroke-width="2"/>
     <circle class="hud-wave hud-wave-second" cx="240" cy="240" r="79" stroke="#52d9ff" stroke-width="2"/>

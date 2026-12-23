@@ -131,3 +131,6 @@ html[data-theme=dark] .studio{--paper:#161b22;--bg:#0d1117;--ink:#e6edf3;--sub:#
 .studio .preview[data-fit=cover] .article-photo-frame::before{display:none}
 .studio .preview[data-fit=cover] .article-photo-frame>img{object-fit:cover}
 .studio .footer-live-stage .footer-live-art:is(:hover,:active,:focus-visible){background:transparent;border:0;box-shadow:none}
+.studio .reactor-preview-host{width:min(100%,var(--preview-art-size,240px));aspect-ratio:1;overflow:visible}
+.studio .reactor-preview-host .footer-live-art{width:100%;height:100%;aspect-ratio:1}
+.studio .reactor-preview-host .reactor-link{font-size:10px;font-weight:600}

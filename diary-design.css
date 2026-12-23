@@ -453,3 +453,21 @@ html[data-palette] .footer-art .memory-heart-stage{width:min(100%,var(--art-size
  .precision-reactor-button[data-active=true][data-motion=true] .precision-core-light {opacity:.65;}
  .precision-reactor-button[data-active=true][data-motion=true] .precision-round-core {filter:brightness(1.25);}
 }
+/* Reactor identity v13: one family of marks, optional interactive link and neural light traces. */
+.precision-reactor-button .precision-inner-text{pointer-events:none;paint-order:stroke fill;stroke:#78d9ed;stroke-width:.22;letter-spacing:.25px}
+.precision-reactor-button .precision-round .precision-inner-text{stroke:#103148;stroke-width:.5}
+.precision-reactor-button .precision-neural .precision-pulse{transform-origin:240px 218px}
+.precision-reactor-button .neural-signal{animation-duration:3.8s;animation-direction:reverse;filter:drop-shadow(0 0 2px #81eeff)}
+.precision-reactor-button .precision-neural .flow-outer{animation-duration:11s}
+.precision-reactor-button .precision-neural .flow-inner{animation-duration:5s}
+.reactor-linked-host{position:relative}
+.reactor-linked-host .reactor-link{position:absolute;z-index:5;right:2px;bottom:2px;width:34px;height:34px;display:grid;place-items:center;color:var(--color-accent,var(--accent,#5ba9dc));border:1px solid currentColor;border-radius:50%;background:var(--paper,#122136);opacity:.72;text-decoration:none;transition:opacity .18s,background-color .18s,transform .18s}
+.reactor-linked-host .reactor-link:hover,.reactor-linked-host .reactor-link:focus-visible{opacity:1;transform:scale(1.06);background:color-mix(in srgb,var(--paper,#122136) 85%,currentColor)}
+.reactor-linked-host .reactor-link[hidden]{display:none!important}
+.studio-brand-preview{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 16px;margin-block:10px 16px;border:1px solid var(--line,#344150);border-radius:12px;background:color-mix(in srgb,var(--paper,#111a2a) 92%,transparent)}
+.studio-brand-sample{display:flex;align-items:center;gap:10px;font-size:12px;white-space:nowrap}
+.studio-brand-sample img,.studio-brand-sample .preview-photo{display:block;width:46px;height:46px;object-fit:contain;flex-shrink:0;aspect-ratio:1;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:transparent;border:0;border-radius:0}
+.studio-brand-sample.favicon-sample img,.studio-brand-sample.favicon-sample .preview-photo{width:24px;height:24px;margin-inline:11px}
+.studio-brand-description{font-size:12px;color:var(--muted,var(--color-text-secondary,#8997ad));margin-left:auto}
+@media(max-width:560px){.studio-brand-preview{gap:12px}.studio-brand-description{flex-basis:100%;margin-left:0}}
+@media(prefers-reduced-motion:reduce){.reactor-linked-host .reactor-link{transition:none}.reactor-linked-host .reactor-link:hover{transform:none}}

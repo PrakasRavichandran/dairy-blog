@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" aria-hidden="true">
+ <defs>
+  <radialGradient id="core"><stop stop-color="#1c8691"/><stop offset=".8" stop-color="#084653"/><stop offset="1" stop-color="#0c283a"/></radialGradient>
+  <linearGradient id="edge" x2="1" y2="1"><stop stop-color="#d6faff"/><stop offset=".45" stop-color="#54e5f6"/><stop offset="1" stop-color="#9a85ff"/></linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <g stroke-linejoin="round">
+  <path d="M172 198H308L240 315Z" stroke="#12b9d6" fill="none" stroke-width="5" opacity=".55" filter="url(#glow)"/>
+  <path d="M179 202H301L240 307Z" fill="url(#core)" stroke="url(#edge)" stroke-width="2.5" filter="url(#glow)"/>
+  <path d="M190 209H290L240 295Z" stroke="#a4eeff" fill="none" stroke-width=".8" opacity=".65"/>
+  <path d="M199 216H281L240 284Z" stroke="#59d4e5" fill="none" stroke-dasharray="3 4" opacity=".8"/>
+  <path d="M178 202h23m76 0h24m-23 64-38 41-38-41" stroke="#c2fdff" fill="none" stroke-width="2" filter="url(#glow)"/>
+  <path d="M225 226h30M232 244h16M237 259h6" stroke="#52d9ff" stroke-width=".7" opacity=".65"/>
+  <circle cx="240" cy="233" r="3" fill="#ecffff" filter="url(#glow)"/>
+  
+  
+ </g>
+</svg>
